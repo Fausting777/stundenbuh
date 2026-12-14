@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -326,7 +326,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 #hdlg .ok{width:100%}
 </style>
 <dialog id="welcomeDlg" aria-labelledby="welcomeTitle">
-<div class="f1"><label for="welcomeLang" data-t="welcomeLang"></label><select id="welcomeLang"><option value="de">Deutsch</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></div>
+<div class="f1"><label for="welcomeLang" data-t="welcomeLang"></label><select id="welcomeLang"><option value="ru" selected>Русский</option><option value="de">Deutsch</option><option value="uk">Українська</option><option value="en">English</option></select></div>
 <h2 id="welcomeTitle" data-t="welcomeTitle"></h2><p data-t="welcomeText"></p>
 <div class="btns"><button type="button" class="p" id="welcomeFresh" data-t="welcomeFresh"></button><button type="button" class="g" id="welcomeDemo" data-t="welcomeDemo"></button></div>
 </dialog>
@@ -535,9 +535,9 @@ function seed(){
   return {v:1,lang:'de',obj:'o1',workers:w,objects:o,entries:e};
 }
 let firstLaunch=false;
-const blank=(lang='de')=>({v:1,lang,obj:'',workers:[],objects:[],entries:[]});
+const blank=(lang='ru')=>({v:1,lang,obj:'',workers:[],objects:[],entries:[]});
 function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(_){return blank()}
- firstLaunch=true;const lang=(navigator.language||'de').slice(0,2).toLowerCase();return blank(T[lang]?lang:'de')}
+ firstLaunch=true;return blank()}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}
 S=load();if(S.sun){S.workers.forEach(w=>w.sun=1);delete S.sun}
 const t=k=>(T[S.lang]||T.de)[k]??T.de[k];
