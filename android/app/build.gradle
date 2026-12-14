@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'de.stundenbuch.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'de.stundenbuch.app'
+        minSdk 24
+        targetSdk 34
+        // Build-Nummer kommt aus GitHub Actions, damit jedes Update installierbar ist
+        versionCode (project.findProperty('vCode') ?: '1') as Integer
+        versionName "1.0." + (project.findProperty('vCode') ?: '1')
+    }
+
+    // Fester Test-Schlüssel: Updates lassen sich über die alte Version installieren,
+    // ohne Deinstallation und ohne Datenverlust. Für Google Play später eigenen Schlüssel nehmen.
+    signingConfigs {
+        test {
+            storeFile file('stundenbuch-test.keystore')
+            storePassword 'stundenbuch'
+            keyAlias 'stundenbuch'
+            keyPassword 'stundenbuch'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.test }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.test
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
+}
