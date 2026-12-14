@@ -2,6 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
+def buildNumber = (project.findProperty('vCode') ?: '1').toString().toInteger()
+
 android {
     namespace 'de.stundenbuch.app'
     compileSdk 34
@@ -11,8 +13,8 @@ android {
         minSdk 24
         targetSdk 34
         // Build-Nummer kommt aus GitHub Actions, damit jedes Update installierbar ist
-        versionCode (project.findProperty('vCode') ?: '1') as Integer
-        versionName "1.0." + (project.findProperty('vCode') ?: '1')
+        versionCode = buildNumber
+        versionName = "1.0.${buildNumber}"
     }
 
     // Fester Test-Schlüssel: Updates lassen sich über die alte Version installieren,
