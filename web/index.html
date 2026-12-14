@@ -129,7 +129,7 @@ html{scroll-padding-top:96px}
 <div class="lbl" data-t="qHow"></div><div id="qHrs"><input id="qH" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Stunden"><span id="qU"></span></div><p class="sub" id="qEx" data-t="qEx"></p>
 <div class="lbl" data-t="object"></div><select id="qO"></select>
 <p id="qInfo"></p>
-<button class="p" id="qSave"></button>
+<p class="sub" data-t="hoursOnlyNote"></p><button class="p" id="qSave"></button>
 </div>
 <div class="bar acts"><button class="g" id="addMan2" data-t="newEntry"></button><button class="g" id="bulkB" data-t="bulk"></button><button class="g" id="undoB" data-t="undoB" hidden></button></div>
 <div id="list"></div>
@@ -210,7 +210,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <div class="f1"><label for="fD" data-t="date"></label><input type="date" id="fD" required></div>
 <div class="seg" id="fSeg"><button type="button" data-e="h" data-t="modeH"></button><button type="button" data-e="t" data-t="modeT"></button></div>
 <div id="fHrs" class="f1"><label for="fH" data-t="hoursN"></label><input id="fH" inputmode="decimal" placeholder="8" autocomplete="off" style="font-size:24px;font-weight:800;min-height:56px"></div>
-<div id="fTim"><div class="f2"><div><label for="fS" data-t="from"></label><input type="time" id="fS"></div><div><label for="fE" data-t="to"></label><input type="time" id="fE"></div></div>
+<p class="sub" id="fHoursNote" data-t="hoursOnlyNote"></p><div id="fTim"><div class="f2"><div><label for="fS" data-t="from"></label><input type="time" id="fS"></div><div><label for="fE" data-t="to"></label><input type="time" id="fE"></div></div>
 <div class="f1"><label for="fP" data-t="breakMin"></label><input type="number" id="fP" min="0" step="5" inputmode="numeric"></div></div>
 <div class="f1"><label for="fN" data-t="note"></label><input id="fN"></div>
 <p class="warn" id="fWarn"></p>
@@ -231,7 +231,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <div class="f2"><div><label for="bF" data-t="dFrom"></label><input type="date" id="bF"></div><div><label for="bT" data-t="dTo"></label><input type="date" id="bT"></div></div>
 <div class="chips" id="bWd"></div>
 <div class="seg" id="bSeg"><button type="button" data-e="h" data-t="modeH"></button><button type="button" data-e="t" data-t="modeT"></button></div>
-<div id="bHrs" class="f1"><label data-t="bListL"></label><div id="bList"></div></div>
+<div id="bHrs" class="f1"><label data-t="bListL"></label><p class="sub" data-t="hoursOnlyNote"></p><div id="bList"></div></div>
 <div id="bTim"><div class="f2"><div><label for="bS" data-t="from"></label><input type="time" id="bS" value="07:00"></div><div><label for="bE" data-t="to"></label><input type="time" id="bE" value="15:30"></div></div></div>
 </div>
 <div id="bTot" hidden>
@@ -325,6 +325,14 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 #hdlg li .p{display:block;font-size:17px;line-height:1.35}
 #hdlg .ok{width:100%}
 </style>
+<dialog id="welcomeDlg" aria-labelledby="welcomeTitle">
+<div class="f1"><label for="welcomeLang" data-t="welcomeLang"></label><select id="welcomeLang"><option value="de">Deutsch</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></div>
+<h2 id="welcomeTitle" data-t="welcomeTitle"></h2><p data-t="welcomeText"></p>
+<div class="btns"><button type="button" class="p" id="welcomeFresh" data-t="welcomeFresh"></button><button type="button" class="g" id="welcomeDemo" data-t="welcomeDemo"></button></div>
+</dialog>
+<dialog id="dupDlg" aria-labelledby="dupTitle"><h2 id="dupTitle" data-t="dupTitle"></h2><p data-t="dupText"></p>
+<ul id="dupList" style="padding-inline-start:20px;max-height:34vh;overflow:auto"></ul>
+<div class="btns"><button type="button" class="g" id="dupCancel" data-t="cancel"></button><button type="button" class="p" id="dupAdd" data-t="dupAdd"></button></div></dialog>
 <dialog id="hdlg"><h2 data-t="hTitle"></h2><ol id="hSteps"></ol><button class="p ok" id="hOk" data-t="hOk"></button></dialog>
 <div id="toast" role="status"></div>
 
@@ -508,6 +516,7 @@ uk:{pTitle:'Внести минулі години',pS1:'Хто працював
 en:{pTitle:'Add past hours',pS1:'Who worked?',pS2:'Which month?',pS3:'How many hours a day?',pS4:'Tap the days you worked',pLegSel:'will be saved',pLegHas:'already entered',pAll:'All weekdays',pClr:'Clear',pTotQ:'I only know the monthly total',pTotHint:'The total is split evenly over all weekdays (Mon–Fri).',pDist:'Split',pSumL:'To save',pSumV:'{n} days · {h} h',pNone:'No days picked yet',pHint:'Enter the hours first (e.g. 8)',pSaved:'Saved: {n} days · {h} h',pTap:'Tap again = remove'}};
 for(const l in T13)Object.assign(T2[l],T13[l]);
 for(const l in T2)Object.assign(T[l],T2[l]);
+const NEW_TEXT={"de":{"welcomeLang":"Sprache","welcomeTitle":"Willkommen bei StundenBuch","welcomeText":"Beginne ohne Einträge oder probiere die App mit Beispieldaten aus.","welcomeFresh":"Leer starten","welcomeDemo":"Demo ausprobieren","dupTitle":"Für diesen Tag gibt es bereits Einträge","dupText":"Prüfe die vorhandenen Einträge. Bearbeite einen davon oder füge bewusst eine weitere Schicht hinzu.","dupAdd":"Weitere Schicht hinzufügen","dupEdit":"Bearbeiten","hoursOnlyNote":"Nur Dauer: Beginn und Ende fehlen. Wenn beides dokumentiert werden muss, wähle „Von – bis“.","modeH":"Nur Dauer (ohne Uhrzeiten)","dupBatch":"Einträge an bereits erfassten Tagen hinzufügen?"},"ru":{"welcomeLang":"Язык","welcomeTitle":"Добро пожаловать в StundenBuch","welcomeText":"Начни с пустого журнала или попробуй приложение на примерах.","welcomeFresh":"Начать с нуля","welcomeDemo":"Попробовать демо","dupTitle":"На этот день уже есть записи","dupText":"Проверь существующие записи: можно изменить одну из них или явно добавить ещё одну смену.","dupAdd":"Добавить вторую смену","dupEdit":"Изменить","hoursOnlyNote":"Здесь сохраняется только длительность. Если нужны начало и конец смены, выбери «С – до».","modeH":"Только часы (без начала и конца)","dupBatch":"Добавить записи в дни, где часы уже есть?"},"uk":{"welcomeLang":"Мова","welcomeTitle":"Вітаємо у StundenBuch","welcomeText":"Почни з порожнього журналу або випробуй застосунок на прикладах.","welcomeFresh":"Почати з нуля","welcomeDemo":"Спробувати демо","dupTitle":"На цей день уже є записи","dupText":"Перевір наявні записи: можна змінити один із них або явно додати ще одну зміну.","dupAdd":"Додати другу зміну","dupEdit":"Змінити","hoursOnlyNote":"Тут зберігається лише тривалість. Якщо потрібні початок і кінець зміни, вибери «З – до».","modeH":"Лише години (без початку й кінця)","dupBatch":"Додати записи в дні, де години вже є?"},"en":{"welcomeLang":"Language","welcomeTitle":"Welcome to StundenBuch","welcomeText":"Start with an empty log or try the app with sample data.","welcomeFresh":"Start from scratch","welcomeDemo":"Try the demo","dupTitle":"There are already entries for this day","dupText":"Review the existing entries. Edit one of them or explicitly add another shift.","dupAdd":"Add another shift","dupEdit":"Edit","hoursOnlyNote":"This saves duration only. If you need both start and end times, choose From–to.","modeH":"Hours only (no start or end)","dupBatch":"Add entries on days that already have recorded hours?"}};for(const l in NEW_TEXT)Object.assign(T[l],NEW_TEXT[l]);
 const K='stundenbuch.v1',$=id=>document.getElementById(id),M=6e4;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -525,7 +534,10 @@ function seed(){
       e.push({id:uid(),w:x.id,o:o[(i+j)%2].id,s:+s,e:+en,p:(i==3&&j==1)?15:45,n:'',x:1})})}
   return {v:1,lang:'de',obj:'o1',workers:w,objects:o,entries:e};
 }
-function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(_){}return seed()}
+let firstLaunch=false;
+const blank=(lang='de')=>({v:1,lang,obj:'',workers:[],objects:[],entries:[]});
+function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(_){return blank()}
+ firstLaunch=true;const lang=(navigator.language||'de').slice(0,2).toLowerCase();return blank(T[lang]?lang:'de')}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}
 S=load();if(S.sun){S.workers.forEach(w=>w.sun=1);delete S.sun}
 const t=k=>(T[S.lang]||T.de)[k]??T.de[k];
@@ -555,7 +567,7 @@ function warns(x){const r=[],n=net(x),p=(x.p||0);const d=new Date(x.s);
 function applyLang(){document.documentElement.lang=S.lang;$('lang').value=S.lang;
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   $('sampleHint').style.display=S.entries.some(e=>e.x)||S.workers.some(w=>w.x)?'':'none';
-  renderAll()}
+  $('lang').setAttribute('aria-label',t('welcomeLang'));renderAll();tick()}
 function opts(sel,list,first){const v=sel.value;sel.innerHTML=(first?`<option value="">${esc(first)}</option>`:'')+list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if([...sel.options].some(o=>o.value==v))sel.value=v}
 /* Heute */
 function renderToday(){if(!S.workers.length){opts($('obj'),S.objects,t('noObject'));$('cards').innerHTML=`<div class="noWk"><p>${t('noWk')}</p><button class="p goWk" type="button">${t('addWk1')}</button></div>`;return}opts($('obj'),S.objects,t('noObject'));$('obj').value=S.obj||'';
@@ -694,7 +706,7 @@ let cur=null;
 const pH=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;if(v.includes(':')){const [a,b]=v.split(':');return (+a||0)+(+b||0)/60}return +v||0};
 const h2s=x=>{const m=Math.round(x*60);return m%60?Math.floor(m/60)+':'+p2(m%60):String(m/60)};
 let fMode='h';
-function setF(m){fMode=m;document.querySelectorAll('#fSeg button').forEach(b=>b.classList.toggle('on',b.dataset.e==m));$('fHrs').hidden=m!='h';$('fTim').hidden=m=='h'}
+function setF(m){fMode=m;document.querySelectorAll('#fSeg button').forEach(b=>b.classList.toggle('on',b.dataset.e==m));$('fHrs').hidden=$('fHoursNote').hidden=m!='h';$('fTim').hidden=m=='h'}
 $('fSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.e)});
 function needW(){if(S.workers.length)return false;go('more');renderAll();setTimeout(()=>$('nWk').focus(),200);toast(t('noWk'));return true}
 function openEntry(id){if(!id&&needW())return;cur=id?S.entries.find(x=>x.id==id):null;opts($('fW'),S.workers);opts($('fO'),S.objects,t('noObject'));
@@ -707,16 +719,36 @@ $('addMan2').onclick=()=>openEntry();$('addMan').onclick=()=>{if(needW())return;
 $('fCancel').onclick=()=>$('dlg').close();
 $('fDel').onclick=()=>{const c=cur;$('dlg').close();ask(t('confirmDel'),()=>{S.entries=S.entries.filter(x=>x!==c);save();renderAll()})};
 $('frm').addEventListener('submit',e=>{e.preventDefault();
-  if(!cur)S.em=fMode;
+  const source=cur,mode=fMode,worker=$('fW').value,day=$('fD').value;
+  const existing=(!source||source.w!==worker||ymd(new Date(source.s))!==day)?dayEntries(worker,day,source?.id):[];
   if(fMode=='h'){const hr=pH($('fH').value);if(!(hr>0&&hr<=24)||!$('fD').value){$('fWarn').textContent=t('badH');return}
     const s=new Date($('fD').value+'T'+(cur?.h?hm(new Date(cur.s)):'08:00')),x=cur||{id:uid()};
-    Object.assign(x,{w:$('fW').value,o:$('fO').value,s:+s,e:+s+Math.round(hr*60)*M,p:0,h:1,n:$('fN').value.trim()});delete x.x;delete x.ps;
-    if(!cur)S.entries.push(x);save();$('dlg').close();renderAll();const ws=warns(x);toast(ws.length?ws[0]:t('saved')+' '+hhmm(net(x))+' '+t('h'));return}
+    const draft={w:worker,o:$('fO').value,s:+s,e:+s+Math.round(hr*60)*M,p:0,h:1,n:$('fN').value.trim()};
+    reviewDay(existing,()=>{Object.assign(x,draft);delete x.x;delete x.ps;
+      if(!source){S.em=mode;S.entries.push(x)}save();$('dlg').close();renderAll();const ws=warns(x);toast(ws.length?ws[0]:t('saved')+' '+hhmm(net(x))+' '+t('h'))},true);return}
   const s=new Date($('fD').value+'T'+($('fS').value||'07:00'));if(isNaN(s))return;
   let en=0;if($('fE').value){en=new Date($('fD').value+'T'+$('fE').value);if(en<=s){en.setDate(en.getDate()+1);toast(t('wEnd'))}en=+en}
-  const x=cur||{id:uid()};Object.assign(x,{w:$('fW').value,o:$('fO').value,s:+s,e:en,p:Math.max(0,+$('fP').value||0),n:$('fN').value.trim()});delete x.x;delete x.h;
-  if(!en&&!cur&&S.entries.some(y=>y.w==x.w&&!y.e))x.e=+s+8*36e5;
-  if(!cur)S.entries.push(x);save();$('dlg').close();renderAll();const ws=x.e?warns(x):[];if(ws.length)toast(ws[0])});
+  const x=source||{id:uid()},draft={w:worker,o:$('fO').value,s:+s,e:en,p:Math.max(0,+$('fP').value||0),n:$('fN').value.trim()};
+  const overlaps=S.entries.filter(y=>y.id!==source?.id&&y.w===worker&&!y.h&&+s<(y.e||Infinity)&&y.s<(en||Infinity));
+  const allow=()=>{Object.assign(x,draft);delete x.x;delete x.h;
+    if(!en&&!source&&S.entries.some(y=>y.w==x.w&&!y.e))x.e=+s+8*36e5;
+    if(!source){S.em=mode;S.entries.push(x)}save();$('dlg').close();renderAll();const ws=x.e?warns(x):[];if(ws.length)toast(ws[0])};
+  reviewDay([...new Set([...existing,...overlaps])],allow,true)});
+const dayEntries=(worker,day,omit)=>S.entries.filter(x=>x.w===worker&&x.id!==omit&&ymd(new Date(x.s))===day);
+function reviewDay(entries,add,fromForm=false){
+  if(!entries.length){add();return}
+  const list=$('dupList');list.replaceChildren();
+  entries.forEach(x=>{
+    const row=document.createElement('li'),b=document.createElement('button');
+    const d=new Date(x.s);
+    row.style.marginBottom='0.5rem';
+    row.append([d.toLocaleDateString(loc()),x.h?t('noTime'):(hm(d)+' – '+(x.e?hm(new Date(x.e)):t('now'))),hhmm(net(x))+' '+t('h'),ob(x.o)?.name].filter(Boolean).join(' · ')+' ');
+    b.type='button';b.className='g';b.textContent=t('dupEdit');b.onclick=()=>{$('dupDlg').close();if(fromForm)$('dlg').close();openEntry(x.id)};row.append(b);list.append(row);
+  });
+  $('dupCancel').onclick=()=>$('dupDlg').close();
+  $('dupAdd').onclick=()=>{$('dupDlg').close();add()};
+  $('dupDlg').showModal();
+}
 function ask(msg,yes){$('cMsg').textContent=msg;$('cdlg').showModal();$('cYes').onclick=()=>{$('cdlg').close();yes()};$('cNo').onclick=()=>$('cdlg').close()}
 let tt;function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(tt);tt=setTimeout(()=>el.style.display='none',3500)}
 const HS={
@@ -747,7 +779,7 @@ $('bList').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();
 function bPlan(){const w=$('bW').value,hol=$('bHol').checked,ex=$('bEx').checked,has=d=>S.entries.some(x=>x.w==w&&ymd(new Date(x.s))==d);let days=[],out=[];
   if(bMode=='days'){if(!$('bF').value||!$('bT').value)return show([]);const d=new Date($('bF').value+'T12:00'),end=new Date($('bT').value+'T12:00');
     for(let i=0;d<=end&&i<400;i++,d.setDate(d.getDate()+1)){if(!bWd.includes(d.getDay())||(hol&&isHol(d)))continue;const k=ymd(d);if(ex&&has(k))continue;days.push(k)}
-    if(bE=='h'){const today=ymd(new Date()),all=bDaysAll();if(all.length<=62)all.filter(k=>k<=today).forEach(k=>{const n=Math.round(pH(bVals[k])*60);if(n>0&&n<=1440){const s=+new Date(k+'T08:00');out.push({s,e:s+n*M,p:0,h:1})}})}
+    if(bE=='h'){const today=ymd(new Date()),all=bDaysAll();if(all.length<=62)all.filter(k=>k<=today&&(!ex||!has(k))).forEach(k=>{const n=Math.round(pH(bVals[k])*60);if(n>0&&n<=1440){const s=+new Date(k+'T08:00');out.push({s,e:s+n*M,p:0,h:1})}})}
     else{const p=Math.max(0,+$('bP').value||0);days.forEach(k=>{const s=new Date(k+'T'+($('bS').value||'07:00'));let e=new Date(k+'T'+($('bE').value||'15:30'));if(e<=s)e.setDate(e.getDate()+1);out.push({s:+s,e:+e,p})})}}
   else{if(!$('bM').value)return show([]);days=wdays($('bM').value).filter(k=>!(ex&&has(k))&&!(!hol&&false));
     if(!hol){const [y,mo]=$('bM').value.split('-').map(Number),d=new Date(y,mo-1,1);days=[];while(d.getMonth()==mo-1){const g=d.getDay();if(g&&g!=6&&!(ex&&has(ymd(d))))days.push(ymd(d));d.setDate(d.getDate()+1)}}
@@ -761,8 +793,9 @@ $('bWd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('bfrm').addEventListener('input',bPlan);$('bfrm').addEventListener('change',bPlan);
 $('bCancel').onclick=()=>$('bdlg').close();
 $('bfrm').addEventListener('submit',e=>{e.preventDefault();const out=bPlan();if(!out.length)return;const id=uid(),w=$('bW').value,o=$('bO').value;
-  out.forEach(x=>S.entries.push({id:uid(),w,o,s:x.s,e:x.e,p:x.p,n:'',b:id,...(x.h?{h:1}:{})}));S.lastBatch=id;save();$('bdlg').close();
-  F.m=ym(new Date(out[0].s));F.w=w;renderAll();toast(fmtT('created',{n:out.length}))});
+  const commit=()=>{out.forEach(x=>S.entries.push({id:uid(),w,o,s:x.s,e:x.e,p:x.p,n:'',b:id,...(x.h?{h:1}:{})}));S.lastBatch=id;save();$('bdlg').close();
+    F.m=ym(new Date(out[0].s));F.w=w;renderAll();toast(fmtT('created',{n:out.length}))};
+  if(out.some(x=>dayEntries(w,ymd(new Date(x.s))).length))ask(t('dupBatch'),commit);else commit()});
 $('undoB').onclick=()=>ask(t('undoB')+'?',()=>{S.entries=S.entries.filter(x=>x.b!=S.lastBatch);delete S.lastBatch;save();renderAll();toast(t('undone'))});
 /* Schnell eintragen */
 const Q={w:'',d:'',h:''};
@@ -786,8 +819,8 @@ $('qD').addEventListener('change',e=>{Q.d=e.target.value;renderQuick()});
 $('qH').addEventListener('input',e=>{Q.h=e.target.value.replace(/[^0-9,.:]/g,'');if(Q.h!==e.target.value)e.target.value=Q.h;qUpd()});
 $('qH').addEventListener('keydown',e=>{if(e.key=='Enter')$('qSave').click()});
 $('qSave').onclick=()=>{const hr=pH(Q.h);if(!(hr>0&&hr<=24)||!Q.d||Q.d>ymd(new Date()))return;
-  const s=+new Date(Q.d+'T08:00'),x={id:uid(),w:Q.w,o:$('qO').value,s,e:s+Math.round(hr*60)*M,p:0,h:1,n:''};S.entries.push(x);save();
-  F.m=Q.d.slice(0,7);const ws=warns(x);Q.h='';$('qH').value='';renderAll();toast(ws.length?ws[0]:t('saved')+' '+hhmm(net(x))+' '+t('h')+' · '+new Date(Q.d+'T12:00').toLocaleDateString(loc(),{day:'2-digit',month:'2-digit'}))};
+  const s=+new Date(Q.d+'T08:00'),x={id:uid(),w:Q.w,o:$('qO').value,s,e:s+Math.round(hr*60)*M,p:0,h:1,n:''};reviewDay(dayEntries(x.w,Q.d),()=>{S.entries.push(x);save();
+  F.m=Q.d.slice(0,7);const ws=warns(x);Q.h='';$('qH').value='';renderAll();toast(ws.length?ws[0]:t('saved')+' '+hhmm(net(x))+' '+t('h')+' · '+new Date(Q.d+'T12:00').toLocaleDateString(loc(),{day:'2-digit',month:'2-digit'}))})};
 /* Monatsauswahl */
 let mY=0;
 function mRender(){$('yLbl').textContent=mY;const cm=ym(new Date()),ws=F.w?[wk(F.w)].filter(Boolean):S.workers;
@@ -831,7 +864,7 @@ $('pClr').onclick=()=>{Object.keys(P.v).forEach(k=>{if(k.startsWith(P.w+'|'+P.m)
 $('pDist').onclick=()=>{const tot=Math.round(pH($('pT').value)*60);const bs=[...$('pCal').querySelectorAll('button[data-k]:not([disabled]):not(.we)')];if(!(tot>0)||!bs.length)return;
   Object.keys(P.v).forEach(k=>{if(k.startsWith(P.w+'|'+P.m))delete P.v[k]});let left=tot;bs.forEach((b,i)=>{const n=i==bs.length-1?left:Math.round(tot/bs.length);left-=n;P.v[P.w+'|'+b.dataset.k]=String(n/60)});pRender()};
 $('pX').onclick=()=>$('pdlg').close();
-$('pfrm').addEventListener('submit',e=>{e.preventDefault();const ks=Object.keys(P.v).filter(k=>pH(P.v[k])>0);if(!ks.length)return;const id=uid(),o=$('pO').value;let tot=0,last='';
+$('pfrm').addEventListener('submit',e=>{e.preventDefault();const ks=Object.keys(P.v).filter(k=>{const [w,d]=k.split('|');return wk(w)&&!dayEntries(w,d).length&&pH(P.v[k])>0});if(!ks.length)return;const id=uid(),o=$('pO').value;let tot=0,last='';
   ks.forEach(k=>{const [w,d]=k.split('|'),n=Math.round(pH(P.v[k])*60),s=+new Date(d+'T08:00');tot+=n;last=d>last?d:last;S.entries.push({id:uid(),w,o,s,e:s+n*M,p:0,h:1,n:'',b:id})});
   S.lastBatch=id;save();$('pdlg').close();F.m=last.slice(0,7);F.w=ks[0].split('|')[0];renderAll();toast(fmtT('pSaved',{n:ks.length,h:fh(tot)}))});
 $('bulkB').onclick=pOpen;
@@ -842,7 +875,16 @@ $('lang').onchange=e=>{S.lang=e.target.value;save();applyLang()};
 function renderAll(){renderFilt();renderQuick();$('undoB').hidden=!S.lastBatch||!S.entries.some(x=>x.b==S.lastBatch);renderToday();renderList();renderReport();renderMore()}
 function tick(){const n=new Date();$('clock').textContent=n.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+hm(n);
   document.querySelectorAll('[data-run]').forEach(el=>{const x=S.entries.find(y=>y.id==el.dataset.run);if(x)el.textContent=clk(net(x))})}
-applyLang();tick();setInterval(tick,1000);if(!S.help)showHelp();
+$('welcomeLang').onchange=e=>{S.lang=e.target.value;applyLang()};
+$('welcomeDlg').addEventListener('cancel',e=>e.preventDefault());
+function finishWelcome(demo){
+  const lang=S.lang;S=demo?seed():blank(lang);S.lang=lang;S.help=1;firstLaunch=false;save();$('welcomeDlg').close();
+  go(demo?'today':'more');applyLang();if(!demo)$('nWk').focus();
+}
+$('welcomeFresh').onclick=()=>finishWelcome(false);
+$('welcomeDemo').onclick=()=>finishWelcome(true);
+applyLang();setInterval(tick,1000);
+if(firstLaunch){$('welcomeLang').value=S.lang;$('welcomeDlg').showModal()}else if(!S.help)showHelp();
 try{const v=sessionStorage.getItem(K+'.v');if(v)go(v)}catch(_){}
 try{if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===window&&!window.AndroidBridge&&!/claude|anthropic/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 }
