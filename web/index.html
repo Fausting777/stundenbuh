@@ -941,7 +941,7 @@ document.querySelectorAll('.guide-open').forEach(button=>button.addEventListener
   guideDialog.showModal();
 
 }));
-const guideChoices=[[$('guideStart'),'./guide-ru.mp4?v=soft-audio'],[$('guideReport'),'./guide-report-ru.mp4?v=soft-audio'],[$('guideEntries'),'./guide-entries-ru.mp4?v=1'],[$('guideToday'),'./guide-today-ru.mp4?v=1']];
+const guideChoices=[[$('guideStart'),'./guide-ru.mp4?v=music-boost-1'],[$('guideReport'),'./guide-report-ru.mp4?v=music-boost-1'],[$('guideEntries'),'./guide-entries-ru.mp4?v=music-boost-1'],[$('guideToday'),'./guide-today-ru.mp4?v=music-boost-1']];
 guideChoices.forEach(([button,url])=>button.addEventListener('click',()=>{
   if(button.getAttribute('aria-pressed')==='true'&&guideError.hidden)return;
   guideVideo.pause();guideError.hidden=true;
