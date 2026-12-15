@@ -133,6 +133,26 @@ html{scroll-padding-top:96px}
 <p class="sub" data-t="hoursOnlyNote"></p><button class="p" id="qSave"></button>
 </div>
 <div class="bar acts"><button class="g" id="addMan2" data-t="newEntry"></button><button class="g" id="bulkB" data-t="bulk"></button><button class="g" id="undoB" data-t="undoB" hidden></button></div>
+<style>
+.entry-list-title{margin:22px 0 6px}
+#list .entry-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;cursor:default}
+.entry-info{min-width:0;overflow-wrap:anywhere}
+.entry-worker{color:var(--ink);font-weight:800}
+.entry-worker span,.entry-time,.entry-note,.entry-hours span{color:var(--mut);font-weight:500}
+.entry-time{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;font-size:13px}
+#list .entry-time .t{min-width:0;font-size:14px;white-space:normal}
+.entry-note{margin-top:5px;font-size:14px;white-space:pre-wrap}
+.entry-hours{text-align:end;white-space:nowrap;line-height:1.35}
+#list .entry-hours .h{display:inline;min-width:0;font-size:19px}
+.entry-hours span{margin-inline-start:4px;font-size:12px}
+.entry-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}
+.entry-actions button{display:flex;min-width:0;min-height:44px;align-items:center;justify-content:center;gap:7px;padding:5px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:14px}
+.entry-actions .entry-delete{color:var(--acc)}
+.entry-actions button:hover{background:var(--sea)}
+.entry-actions svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cMsg{white-space:pre-line}
+</style>
+<h2 id="entryListTitle" class="entry-list-title" data-t="entries" tabindex="-1"></h2>
 <div id="list"></div>
 </section>
 
@@ -674,10 +694,27 @@ function renderList(){
   const by={};es.forEach(x=>(by[ymd(new Date(x.s))]??=[]).push(x));
   $('list').innerHTML=Object.entries(by).map(([d,xs])=>{const dt=new Date(d+'T12:00');
     return `<div class="day"><span>${dt.toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit'})}</span><span>${duration(xs.reduce((a,x)=>a+net(x),0),xs.some(x=>x.timer))} ${t('h')}</span></div>`+
-    xs.map(x=>{const ws=x.e?warns(x):[];return `<button class="ent${x.timer?' timed':''}" data-id="${x.id}"><span class="t">${x.h?t('noTime'):clockEntry(x,x.s)+'–'+(x.e?clockEntry(x,x.e):t('now'))}</span>
-    <span class="m">${esc(wk(x.w)?.name||'?')}${x.o&&ob(x.o)?' · '+esc(ob(x.o).name):''}${x.p?` · ${t('pause')} ${pauseDisplay(x)}`:''}${x.n?' · '+esc(x.n):''}${ws.map(s=>`<span class="warn">⚠ ${esc(s)}</span>`).join('')}</span>
-    <span class="h">${duration(net(x),x.timer)}</span></button>`}).join('')}).join('')}
-$('list').addEventListener('click',e=>{const b=e.target.closest('.ent');if(b)openEntry(b.dataset.id)});
+    xs.map(x=>{
+      const ws=x.e?warns(x):[], worker=wk(x.w)?.name||'?', site=ob(x.o)?.name, range=entryRange(x), total=duration(net(x),x.timer);
+      return `<article class="ent entry-card" data-id="${esc(x.id)}">
+        <div class="entry-info">
+          <div class="entry-worker">${esc(worker)}${site?` <span>· ${esc(site)}</span>`:''}</div>
+          <div class="entry-time"><span class="t">${esc(range)}</span>${x.p?`<span>${t('pause')} ${pauseDisplay(x)}</span>`:''}</div>
+          ${x.n?`<div class="entry-note">${esc(x.n)}</div>`:''}
+          ${ws.map(msg=>`<span class="warn">⚠ ${esc(msg)}</span>`).join('')}
+        </div>
+        <div class="entry-hours"><strong class="h">${total}</strong><span>${t('h')}</span></div>
+        <div class="entry-actions">
+          <button type="button" class="entry-edit" data-entry-action="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 3 3M5 19l4-.8L20 7l-3-3L6 15z"/></svg>${t('reportEdit')}</button>
+          <button type="button" class="entry-delete" data-entry-action="delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>${t('del')}</button>
+        </div>
+      </article>`}).join('')}).join('')}
+function entryRange(x){return x.h?t('noTime'):clockEntry(x,x.s)+' – '+(x.e?clockEntry(x,x.e):t('now'))}
+$('list').addEventListener('click',e=>{
+  const button=e.target.closest('[data-entry-action]'), row=button?.closest('.entry-card');if(!row)return;
+  if(button.dataset.entryAction==='edit')openEntry(row.dataset.id);
+  if(button.dataset.entryAction==='delete')deleteEntry(row.dataset.id,true);
+});
 /* Norm & Bericht */
 function wdays(m){const [y,mo]=m.split('-').map(Number),d=new Date(y,mo-1,1),r=[];while(d.getMonth()==mo-1){const g=d.getDay();if(g&&g!=6&&!isHol(d))r.push(ymd(d));d.setDate(d.getDate()+1)}return r}
 function calc(w,m){const wd=wdays(m),today=ymd(new Date()),cm=ym(new Date());
@@ -786,7 +823,21 @@ function openEntry(id, reportMonth){if(!id&&needW())return;cur=id?S.entries.find
   $('fDel').style.display=cur?'':'none';$('fWarn').textContent='';$('dlg').showModal();if(fMode=='h'&&!cur)$('fH').focus()}
 $('addMan2').onclick=()=>openEntry();$('addMan').onclick=()=>{if(needW())return;go('list');renderAll();$('quick').scrollIntoView({block:'start'});setTimeout(()=>$('qH').focus(),300)};
 $('fCancel').onclick=()=>$('dlg').close();
-$('fDel').onclick=()=>{const c=cur;$('dlg').close();ask(t('confirmDel'),()=>{S.entries=S.entries.filter(x=>x!==c);save();renderAll()})};
+function deleteEntry(id,fromList=false){
+  const x=S.entries.find(e=>e.id===id);if(!x)return;
+  const rows=[...$('list').querySelectorAll('.entry-card')], i=rows.findIndex(r=>r.dataset.id===id);
+  const neighbor=rows[i+1]?.dataset.id||rows[i-1]?.dataset.id;
+  const details=[wk(x.w)?.name,new Date(x.s).toLocaleDateString(loc()),entryRange(x),duration(net(x),x.timer)+' '+t('h')].filter(Boolean).join(' · ');
+  ask(t('confirmDel')+'\n'+details,()=>{
+    S.entries=S.entries.filter(e=>e.id!==id);save();renderAll();
+    if(fromList){
+      const next=[...$('list').querySelectorAll('.entry-card')].find(r=>r.dataset.id===neighbor);
+      (next?.querySelector('.entry-edit')||$('entryListTitle')).focus({preventScroll:true});
+    }
+    toast(({de:'Eintrag gelöscht',ru:'Запись удалена',uk:'Запис видалено',en:'Entry deleted'})[S.lang]||'Entry deleted');
+  });
+}
+$('fDel').onclick=()=>{const id=cur?.id;$('dlg').close();if(id)deleteEntry(id)};
 $('frm').addEventListener('submit',e=>{e.preventDefault();
   const source=cur,mode=fMode,worker=$('fW').value,day=$('fD').value;
   const existing=(!source||source.w!==worker||ymd(new Date(source.s))!==day)?dayEntries(worker,day,source?.id):[];
