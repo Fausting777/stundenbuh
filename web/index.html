@@ -46,6 +46,7 @@ nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 <header><div class="wrap">
 <h1>Stunden<b>Buch</b></h1>
 <select id="lang" aria-label="Sprache"><option value="de">DE</option><option value="ru">RU</option><option value="uk">UA</option><option value="en">EN</option></select>
+<button id="guideIcon" class="guide-open" type="button" aria-label="Видеоинструкция" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5a1 1 0 0 0-1.6.8v12.4a1 1 0 0 0 1.6.8l9.1-6.2a1 1 0 0 0 0-1.6Z"/></svg></button>
 <button id="helpB" aria-label="?" style="width:44px;padding:0;font-size:22px;border-radius:50%;background:var(--ink);color:var(--bg);border-color:var(--ink)">?</button><claude-share></claude-share>
 </div><div class="wrap" id="clock"></div></header>
 <nav><div class="wrap">
@@ -332,7 +333,8 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <div class="btns"><button type="button" class="p" id="welcomeFresh" data-t="welcomeFresh"></button><button type="button" class="g" id="welcomeDemo" data-t="welcomeDemo"></button></div>
 <button type="button" class="g guide-open" data-t="guideButton"></button>
 </dialog>
-<style>#welcomeDlg .guide-open,#guideHelp .guide-open,#guideDlg button{width:100%;margin-top:8px}#guideHelp .guide-open{margin-top:0}#welcomeDlg .guide-open,#guideHelp .guide-open{background:#b91c1c;border-color:#b91c1c;color:#fff}#welcomeDlg .guide-open:hover,#guideHelp .guide-open:hover{background:#991b1b;border-color:#991b1b}#guideDlg{max-width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto}#guideDlg video{display:block;width:100%;max-height:60dvh;background:#000;border-radius:10px}</style>
+<style>#guideIcon{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;background:#b91c1c;border-color:#b91c1c;color:#fff}#guideIcon:hover{background:#991b1b;border-color:#991b1b}#guideIcon:focus-visible{outline:2px solid var(--ink);outline-offset:2px}@media(max-width:370px){header .wrap{gap:6px}header h1{font-size:clamp(18px,6.1vw,22px)}#lang{width:60px;padding-left:9px;padding-right:24px}#helpB{flex:0 0 42px}}
+#welcomeDlg .guide-open,#guideHelp .guide-open,#guideDlg button{width:100%;margin-top:8px}#guideHelp .guide-open{margin-top:0}#welcomeDlg .guide-open,#guideHelp .guide-open{background:#b91c1c;border-color:#b91c1c;color:#fff}#welcomeDlg .guide-open:hover,#guideHelp .guide-open:hover{background:#991b1b;border-color:#991b1b}#guideDlg{max-width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto}#guideDlg video{display:block;width:100%;max-height:60dvh;background:#000;border-radius:10px}</style>
 <dialog id="guideDlg" aria-labelledby="guideTitle">
 <h2 id="guideTitle" data-t="guideButton"></h2>
 <p class="sub" data-t="guideLanguage"></p>
@@ -586,6 +588,7 @@ function warns(x){const r=[],n=net(x),p=(x.p||0);const d=new Date(x.s);
 function applyLang(){document.documentElement.lang=S.lang;$('lang').value=S.lang;
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   $('sampleHint').style.display=S.entries.some(e=>e.x)||S.workers.some(w=>w.x)?'':'none';
+  $('guideIcon').setAttribute('aria-label',t('guideButton'));$('guideIcon').title=t('guideButton');
   $('lang').setAttribute('aria-label',t('welcomeLang'));renderAll();tick()}
 function opts(sel,list,first){const v=sel.value;sel.innerHTML=(first?`<option value="">${esc(first)}</option>`:'')+list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if([...sel.options].some(o=>o.value==v))sel.value=v}
 /* Heute */
@@ -922,3 +925,4 @@ try{if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===w
 </script>
 </body>
 </html>
+
