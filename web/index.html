@@ -163,9 +163,43 @@ html{scroll-padding-top:96px}
 .kpi .neg{color:var(--acc)}.kpi .pos{color:var(--ok)}
 table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mut)}
 td.n{font-variant-numeric:tabular-nums;font-weight:700}
-#rTable table{background:var(--card);border:2px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;overflow:hidden}
-#rTable th{background:var(--sea);color:var(--ink)}
-@media(max-width:600px){#rTable table{background:none;border:0}#rTable .stack tr{background:var(--card);border:2px solid var(--line);border-radius:14px;margin-bottom:8px;padding:8px 12px}#rTable td::before{color:var(--mut)}}
+#reportToolbar{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 10px}
+#reportToolbar[hidden]{display:none}
+#reportSort{width:auto;min-width:145px;font-size:14px}
+#reportShown{margin:0;color:var(--mut);font-size:14px}
+#reportShown strong{color:var(--ink);font-variant-numeric:tabular-nums}
+#rTable .report-table{background:var(--card);border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0}
+#rTable th{background:var(--sea);color:var(--ink);font-weight:750}
+#rTable th:first-child{border-radius:13px 0 0 0}
+#rTable th:last-child{border-radius:0 13px 0 0}
+#rTable th,#rTable td{padding:10px 8px;vertical-align:middle}
+#rTable tbody tr:nth-child(even){background:color-mix(in srgb,var(--sea) 33%,var(--card))}
+#rTable tbody tr:last-child td{border-bottom:0}
+#rTable .rt-date,#rTable .rt-time,#rTable .rt-pause,#rTable .rt-net{font-variant-numeric:tabular-nums}
+#rTable .rt-net{white-space:nowrap;font-weight:800}
+#rTable .rt-staff{overflow-wrap:anywhere;min-width:0}
+#rTable .rt-staff strong,#rTable .rt-staff span{display:block}
+#rTable .rt-staff span,#rTable .rt-pause span,#rTable .rt-unit{color:var(--mut)}
+#rTable .rt-mob{display:none}
+#rTable .entry-actions{margin:0;padding:0;border:0}
+#rTable .entry-actions button{white-space:nowrap}
+#rTable .entry-actions svg{width:16px;height:16px}
+@media(min-width:741px){#rTable .rt-date,#rTable .rt-net,#rTable .rt-pause{white-space:nowrap}#rTable .rt-time{min-width:105px}#rTable .rt-action{width:218px;}#rTable .entry-actions{grid-template-columns:repeat(2,minmax(max-content,1fr));}}
+@media(max-width:740px){
+  #rTable .report-table,#rTable tbody{display:block;background:none;border:0}
+  #rTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #rTable tbody tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 12px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;background:var(--card)}
+  #rTable td{display:block;padding:0;border:0;min-width:0}
+  #rTable .rt-date{grid-column:1;grid-row:1;font-weight:800;align-self:center}
+  #rTable .rt-net{grid-column:2;grid-row:1;text-align:end;font-size:19px}
+  #rTable .rt-unit{font-weight:500;font-size:12px}
+  #rTable .rt-staff{grid-column:1/-1;grid-row:2}
+  #rTable .rt-time{grid-column:1;grid-row:3;overflow-wrap:anywhere}
+  #rTable .rt-pause{grid-column:2;grid-row:3;text-align:end}
+  #rTable .rt-time,#rTable .rt-pause{font-size:14px}
+  #rTable .rt-mob{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+  #rTable .rt-action{grid-column:1/-1;grid-row:4;border-top:1px solid var(--line);padding-top:8px}
+}
 .note{background:var(--sea);border-radius:14px;padding:12px 14px;font-size:14px;margin:16px 0}
 .hero{background:#13242e;color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
 .hero .lab{font-size:15px;opacity:.8;font-weight:600}
@@ -188,6 +222,7 @@ td.n{font-variant-numeric:tabular-nums;font-weight:700}
 <div id="team"></div>
 <h2 class="sec" data-t="entries"></h2><div class="bar acts"><button class="p" id="xlsx" data-t="excel"></button><button class="g" id="copyCsv" data-t="copyCsv"></button></div>
 <button class="p" type="button" id="reportAdd" data-t="newEntry" style="width:100%;margin-bottom:10px"></button>
+<div id="reportToolbar" hidden><p id="reportShown"></p><select id="reportSort" aria-label="Порядок записей"><option value="desc" data-t="reportNewest"></option><option value="asc" data-t="reportOldest"></option></select></div>
 <div id="rTable"></div>
 <textarea id="csvBox" readonly aria-label="CSV"></textarea>
 <p class="note" data-t="docNote"></p>
@@ -617,6 +652,13 @@ en:['Today: shift timer','Start a shift, pause the timer, and end the shift']
 for(const [lang, words] of Object.entries(TODAY_HELP)){
   ['guideTodayTitle','guideTodayDesc'].forEach((key,i)=>T[lang][key]=words[i]);
 }
+const REPORT_TABLE_TEXT={
+  de:['Reihenfolge der Einträge','Neueste zuerst','Älteste zuerst','Summe der Tabelle','Aktionen'],
+  ru:['Порядок записей','Сначала новые','Сначала старые','Итого по таблице','Действия'],
+  uk:['Порядок записів','Спочатку нові','Спочатку старі','Разом у таблиці','Дії'],
+  en:['Entry order','Newest first','Oldest first','Table total','Actions']
+};
+for(const [lang, words] of Object.entries(REPORT_TABLE_TEXT))['reportSort','reportNewest','reportOldest','reportTableTotal','reportActions'].forEach((key,i)=>T[lang][key]=words[i]);
 const t=k=>(T[S.lang]||T.de)[k]??T.de[k];
 const wk=id=>S.workers.find(w=>w.id==id),ob=id=>S.objects.find(o=>o.id==id);
 const loc=()=>({de:'de-DE',ru:'ru-RU',uk:'uk-UA',en:'en-GB'}[S.lang]);
@@ -746,11 +788,33 @@ function renderReport(){
     return `<button class="tm" data-w="${esc(w.id)}"><div class="r"><b>${esc(w.name)}</b><span class="s ${fut?'':cls(k.bal)}">${fut?'':sg(k.bal)+' '+t('h')}</span></div>${track(k,1)}
     <div class="r sub"><span>${fh(k.ist)} / ${fh(k.norm)} ${t('h')}</span><span>${k.over>0?t('over')+' +'+fh(k.over):k.wdLeft&&k.left>0?t('perDay')+': '+fh(k.perDay):k.left>0?t('left')+': '+fh(k.left):t('done')}</span></div></button>`}).join(''):'';
   const es=S.entries.filter(x=>x.e&&inF(x)).sort((a,b)=>a.s-b.s);
-  const h=t('tbl'),multi=!F.w&&S.workers.length>1;
-  $('rTable').innerHTML=es.length?`<table class="stack"><thead><tr><th>${h[0]}</th>${multi?`<th>${t('worker')}</th>`:''}<th>${h[1]}</th><th>${h[2]}</th><th>${h[3]}</th><th>${h[4]}</th><th>${t('reportEdit')}</th></tr></thead><tbody>${es.map(x=>{const d=new Date(x.s);return `<tr><td>${d.toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit'})}</td>${multi?`<td>${esc(wk(x.w)?.name)}</td>`:''}<td>${x.h?t('noTime'):clockEntry(x,x.s)+'–'+clockEntry(x,x.e)}</td><td>${x.h?'':pauseDisplay(x)}</td><td class="n">${x.timer?duration(net(x),true):fh(net(x))}</td><td>${esc(ob(x.o)?.name||'')}</td><td><button class="g report-edit" type="button" data-entry-id="${esc(x.id)}">${t('reportEdit')}</button></td></tr>`}).join('')}</tbody></table>`:`<p class="empty">${t('empty')}</p>`;
+  const h=t('tbl'),desc=$('reportSort').value!=='asc',rows=desc?[...es].reverse():es;
+  $('reportToolbar').hidden=!es.length;
+  $('reportSort').setAttribute('aria-label',t('reportSort'));
+  $('reportShown').innerHTML=`${t('reportTableTotal')}: <strong>${duration(es.reduce((sum,x)=>sum+net(x),0),es.some(x=>x.timer))} ${t('h')}</strong>`;
+  $('rTable').innerHTML=es.length?`<table class="report-table" role="table" aria-label="${t('report')}"><thead role="rowgroup"><tr role="row">
+    <th scope="col" role="columnheader" aria-sort="${desc?'descending':'ascending'}">${h[0]}</th>
+    <th scope="col" role="columnheader">${t('worker')} / ${h[4]}</th><th scope="col" role="columnheader">${h[1]}</th>
+    <th scope="col" role="columnheader">${h[2]}</th><th scope="col" role="columnheader">${t('worked')}</th><th scope="col" role="columnheader">${t('reportActions')}</th></tr></thead>
+    <tbody role="rowgroup">${rows.map(x=>{const d=new Date(x.s),site=ob(x.o)?.name;return `<tr role="row" data-id="${esc(x.id)}">
+      <td class="rt-date" role="cell">${d.toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit'})}</td>
+      <td class="rt-staff" role="cell"><strong>${esc(wk(x.w)?.name||'?')}</strong>${site?`<span>${esc(site)}</span>`:''}</td>
+      <td class="rt-time" role="cell"><span class="rt-mob" aria-hidden="true">${h[1]}</span>${esc(entryRange(x))}</td>
+      <td class="rt-pause" role="cell"><span class="rt-mob" aria-hidden="true">${h[2]}</span>${x.p?pauseDisplay(x):'—'}</td>
+      <td class="rt-net" role="cell">${duration(net(x),x.timer)} <span class="rt-unit">${t('h')}</span></td>
+      <td class="rt-action" role="cell"><div class="entry-actions">
+        <button class="report-edit" type="button" data-report-action="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 3 3M5 19l4-.8L20 7l-3-3L6 15z"/></svg>${t('reportEdit')}</button>
+        <button class="entry-delete" type="button" data-report-action="delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>${t('del')}</button>
+      </div></td>
+    </tr>`}).join('')}</tbody></table>`:`<p class="empty">${t('empty')}</p>`;
   return es}
 $('reportAdd').onclick=()=>openEntry(null,F.m);
-$('rTable').addEventListener('click',e=>{const b=e.target.closest('.report-edit');if(b)openEntry(b.dataset.entryId)});
+$('reportSort').onchange=renderReport;
+$('rTable').addEventListener('click',e=>{
+  const button=e.target.closest('[data-report-action]'), row=button?.closest('tr[data-id]');if(!row)return;
+  if(button.dataset.reportAction==='edit')openEntry(row.dataset.id);
+  if(button.dataset.reportAction==='delete')deleteEntry(row.dataset.id,'report');
+});
 $('team').addEventListener('click',e=>{const b=e.target.closest('.tm');if(b){F.w=b.dataset.w;renderAll();scrollTo(0,0)}});
 $('copyCsv').onclick=async()=>{const es=renderReport(),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
   const rows=[['Datum','Mitarbeiter','Objekt','Beginn','Ende','Pause (Min.)','Netto (Std.)','Stundenlohn','Betrag','Notiz'].join(';')].concat(es.map(x=>{const d=new Date(x.s),w=wk(x.w),n=net(x)/60,r=+w?.rate||0;
@@ -825,14 +889,15 @@ $('addMan2').onclick=()=>openEntry();$('addMan').onclick=()=>{if(needW())return;
 $('fCancel').onclick=()=>$('dlg').close();
 function deleteEntry(id,fromList=false){
   const x=S.entries.find(e=>e.id===id);if(!x)return;
-  const rows=[...$('list').querySelectorAll('.entry-card')], i=rows.findIndex(r=>r.dataset.id===id);
+  const report=fromList==='report', root=report?'rTable':'list', selector=report?'tr[data-id]':'.entry-card';
+  const rows=[...$(root).querySelectorAll(selector)], i=rows.findIndex(r=>r.dataset.id===id);
   const neighbor=rows[i+1]?.dataset.id||rows[i-1]?.dataset.id;
   const details=[wk(x.w)?.name,new Date(x.s).toLocaleDateString(loc()),entryRange(x),duration(net(x),x.timer)+' '+t('h')].filter(Boolean).join(' · ');
   ask(t('confirmDel')+'\n'+details,()=>{
     S.entries=S.entries.filter(e=>e.id!==id);save();renderAll();
     if(fromList){
-      const next=[...$('list').querySelectorAll('.entry-card')].find(r=>r.dataset.id===neighbor);
-      (next?.querySelector('.entry-edit')||$('entryListTitle')).focus({preventScroll:true});
+      const next=[...$(root).querySelectorAll(selector)].find(r=>r.dataset.id===neighbor);
+      (next?.querySelector(report?'.report-edit':'.entry-edit')||$(report?'reportAdd':'entryListTitle')).focus({preventScroll:true});
     }
     toast(({de:'Eintrag gelöscht',ru:'Запись удалена',uk:'Запис видалено',en:'Entry deleted'})[S.lang]||'Entry deleted');
   });
