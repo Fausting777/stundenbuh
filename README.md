@@ -30,3 +30,7 @@
 - Данные хранятся **только на устройстве**. Регулярно копируйте бэкап: вкладка «Команда» → «Копировать бэкап».
 - Экспорт Excel в приложении открывает меню «Поделиться» (сохранить в Файлы, отправить в WhatsApp, Telegram, на почту).
 - Ключ подписи `android/app/stundenbuch-test.keystore` — **тестовый**. Для Google Play нужно создать свой ключ и хранить пароль в GitHub Secrets. Держите репозиторий приватным.
+
+## Tutorial credits
+
+Russian narration was rendered with the Ksenia voice from [Silero Models](https://github.com/snakers4/silero-models), using the v5.5 Russian synthesis model ([model license](https://github.com/snakers4/silero-models/blob/master/LICENSE)). The model is not bundled. The instrumental background was composed for these videos.
