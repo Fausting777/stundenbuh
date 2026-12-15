@@ -167,6 +167,7 @@ td.n{font-variant-numeric:tabular-nums;font-weight:700}
 <div class="kpi" id="kpi"></div>
 <div id="team"></div>
 <h2 class="sec" data-t="entries"></h2><div class="bar acts"><button class="p" id="xlsx" data-t="excel"></button><button class="g" id="copyCsv" data-t="copyCsv"></button></div>
+<button class="p" type="button" id="reportAdd" data-t="newEntry" style="width:100%;margin-bottom:10px"></button>
 <div id="rTable"></div>
 <textarea id="csvBox" readonly aria-label="CSV"></textarea>
 <p class="note" data-t="docNote"></p>
@@ -338,7 +339,12 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <dialog id="guideDlg" aria-labelledby="guideTitle">
 <h2 id="guideTitle" data-t="guideButton"></h2>
 <p class="sub" data-t="guideLanguage"></p>
-<video id="guideVideo" controls playsinline preload="none" aria-labelledby="guideTitle"></video>
+<div class="guide-picker" aria-label="Videos" role="group">
+<button class="g" type="button" id="guideStart" aria-pressed="false"><span data-t="guideStartTitle"></span><small data-t="guideStartDesc"></small></button>
+<button class="g" type="button" id="guideReport" aria-pressed="false"><span data-t="guideReportTitle"></span><small data-t="guideReportDesc"></small></button>
+</div>
+<video id="guideVideo" controls playsinline preload="none" aria-labelledby="guideTitle" hidden></video>
+<style>#guideDlg video[hidden]{display:none}#guideDlg .guide-picker button{height:auto;min-height:54px;padding:8px 12px;flex-direction:column;gap:4px}#guideDlg .guide-picker small{font-weight:500;line-height:1.35}#guideDlg .guide-picker button[aria-pressed=true]{border-color:var(--acc)}#rTable .report-edit{min-width:0;padding:0 10px}#reportAdd:disabled{opacity:.55;cursor:not-allowed}</style>
 <p id="guideError" class="sub" role="status" hidden data-t="guideError"></p>
 <form method="dialog"><button class="g" data-t="guideClose"></button></form>
 </dialog>
@@ -561,6 +567,15 @@ en:['Video guide','Video in Russian.','Close','The video could not load. Check y
 for(const [lang, words] of Object.entries(GUIDE_TEXT)){
   ['guideButton','guideLanguage','guideClose','guideError'].forEach((key,i)=>T[lang][key]=words[i]);
 }
+const REPORT_HELP={
+ru:['Начало работы','Первый запуск и записи · около 1 мин','Отчёт и Excel','Как добавить и изменить запись в отчёте, затем выгрузить Excel','Изменить','Для будущего месяца запись недоступна'],
+de:['Erste Schritte','Erster Start und Einträge · etwa 1 Min.','Bericht und Excel','Einträge im Bericht anlegen, bearbeiten und nach Excel exportieren','Bearbeiten','Für zukünftige Monate sind keine Einträge möglich'],
+uk:['Початок роботи','Перший запуск і записи · близько 1 хв','Звіт і Excel','Як додати й змінити запис у звіті та експортувати Excel','Змінити','Для майбутнього місяця запис недоступний'],
+en:['Getting started','First setup and entries · about 1 min','Report and Excel','Add and edit entries from the report, then export to Excel','Edit','You cannot add entries for a future month']
+};
+for(const [lang, words] of Object.entries(REPORT_HELP)){
+  ['guideStartTitle','guideStartDesc','guideReportTitle','guideReportDesc','reportEdit','reportFuture'].forEach((key,i)=>T[lang][key]=words[i]);
+}
 const t=k=>(T[S.lang]||T.de)[k]??T.de[k];
 const wk=id=>S.workers.find(w=>w.id==id),ob=id=>S.objects.find(o=>o.id==id);
 const loc=()=>({de:'de-DE',ru:'ru-RU',uk:'uk-UA',en:'en-GB'}[S.lang]);
@@ -652,6 +667,7 @@ const cls=m=>m<-.5?'neg':'pos';
 function track(c,lt){const mx=Math.max(c.norm,c.ist,1);return `<div class="trk${lt?' lt':''}"><i style="width:${Math.min(100,c.ist/mx*100)}%"></i>${c.toDate>0&&c.toDate<c.norm?`<u style="left:${c.toDate/mx*100}%"></u>`:''}</div>`}
 function renderReport(){
   const ws=F.w?[wk(F.w)]:S.workers,c=sumC(ws),cur=F.m==ym(new Date()),fut=F.m>ym(new Date());
+  $('reportAdd').disabled=fut;$('reportAdd').title=fut?t('reportFuture'):'';
   const head=fut?t('norm'):Math.abs(c.bal)<.5?t('onTrack'):c.bal>0?t('plus'):t('minus');
   $('norm').innerHTML=`<div class="hero"><div class="lab">${head}${cur?' · '+t('balToday'):''}${ws.length==1?' · '+esc(ws[0].name):''}</div>
   <div class="val ${fut?'':cls(c.bal)}">${fut?fh(c.norm):sg(c.bal)} ${t('h')}</div>
@@ -666,8 +682,10 @@ function renderReport(){
     <div class="r sub"><span>${fh(k.ist)} / ${fh(k.norm)} ${t('h')}</span><span>${k.over>0?t('over')+' +'+fh(k.over):k.wdLeft&&k.left>0?t('perDay')+': '+fh(k.perDay):k.left>0?t('left')+': '+fh(k.left):t('done')}</span></div></button>`}).join(''):'';
   const es=S.entries.filter(x=>x.e&&inF(x)).sort((a,b)=>a.s-b.s);
   const h=t('tbl'),multi=!F.w&&S.workers.length>1;
-  $('rTable').innerHTML=es.length?`<table class="stack"><thead><tr><th>${h[0]}</th>${multi?`<th>${t('worker')}</th>`:''}<th>${h[1]}</th><th>${h[2]}</th><th>${h[3]}</th><th>${h[4]}</th></tr></thead><tbody>${es.map(x=>{const d=new Date(x.s);return `<tr><td>${d.toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit'})}</td>${multi?`<td>${esc(wk(x.w)?.name)}</td>`:''}<td>${x.h?t('noTime'):hm(d)+'–'+hm(new Date(x.e))}</td><td>${x.h?'':Math.round(x.p||0)+' min'}</td><td class="n">${fh(net(x))}</td><td>${esc(ob(x.o)?.name||'')}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">${t('empty')}</p>`;
+  $('rTable').innerHTML=es.length?`<table class="stack"><thead><tr><th>${h[0]}</th>${multi?`<th>${t('worker')}</th>`:''}<th>${h[1]}</th><th>${h[2]}</th><th>${h[3]}</th><th>${h[4]}</th><th>${t('reportEdit')}</th></tr></thead><tbody>${es.map(x=>{const d=new Date(x.s);return `<tr><td>${d.toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit'})}</td>${multi?`<td>${esc(wk(x.w)?.name)}</td>`:''}<td>${x.h?t('noTime'):hm(d)+'–'+hm(new Date(x.e))}</td><td>${x.h?'':Math.round(x.p||0)+' min'}</td><td class="n">${fh(net(x))}</td><td>${esc(ob(x.o)?.name||'')}</td><td><button class="g report-edit" type="button" data-entry-id="${esc(x.id)}">${t('reportEdit')}</button></td></tr>`}).join('')}</tbody></table>`:`<p class="empty">${t('empty')}</p>`;
   return es}
+$('reportAdd').onclick=()=>openEntry(null,F.m);
+$('rTable').addEventListener('click',e=>{const b=e.target.closest('.report-edit');if(b)openEntry(b.dataset.entryId)});
 $('team').addEventListener('click',e=>{const b=e.target.closest('.tm');if(b){F.w=b.dataset.w;renderAll();scrollTo(0,0)}});
 $('copyCsv').onclick=async()=>{const es=renderReport(),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
   const rows=[['Datum','Mitarbeiter','Objekt','Beginn','Ende','Pause (Min.)','Netto (Std.)','Stundenlohn','Betrag','Notiz'].join(';')].concat(es.map(x=>{const d=new Date(x.s),w=wk(x.w),n=net(x)/60,r=+w?.rate||0;
@@ -731,10 +749,10 @@ let fMode='h';
 function setF(m){fMode=m;document.querySelectorAll('#fSeg button').forEach(b=>b.classList.toggle('on',b.dataset.e==m));$('fHrs').hidden=$('fHoursNote').hidden=m!='h';$('fTim').hidden=m=='h'}
 $('fSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.e)});
 function needW(){if(S.workers.length)return false;go('more');renderAll();setTimeout(()=>$('nWk').focus(),200);toast(t('noWk'));return true}
-function openEntry(id){if(!id&&needW())return;cur=id?S.entries.find(x=>x.id==id):null;opts($('fW'),S.workers);opts($('fO'),S.objects,t('noObject'));
-  const now=new Date(),x=cur||{w:(F.w||S.workers[0].id),o:S.obj||'',s:new Date(now.getFullYear(),now.getMonth(),now.getDate(),7).getTime(),e:new Date(now.getFullYear(),now.getMonth(),now.getDate(),15,30).getTime(),p:30,n:''};
+function openEntry(id, reportMonth){if(!id&&needW())return;cur=id?S.entries.find(x=>x.id==id):null;if(id&&!cur)return;opts($('fW'),S.workers);opts($('fO'),S.objects,t('noObject'));
+  const today=new Date(),now=reportMonth&&reportMonth<ym(today)?new Date(reportMonth+'-01T12:00'):today,x=cur||{w:(F.w||S.workers[0].id),o:(reportMonth&&F.o)||S.obj||'',s:new Date(now.getFullYear(),now.getMonth(),now.getDate(),7).getTime(),e:new Date(now.getFullYear(),now.getMonth(),now.getDate(),15,30).getTime(),p:30,n:''};
   $('dTitle').textContent=t(cur?'editEntry':'newEntry').replace('+ ','');
-  $('fW').value=x.w;$('fO').value=x.o||'';$('fD').value=ymd(new Date(x.s));$('fS').value=hm(new Date(x.s));$('fE').value=x.e?hm(new Date(x.e)):'';$('fP').value=Math.round(x.p||0);$('fN').value=x.n||'';
+  $('fW').value=x.w;$('fO').value=x.o||'';$('fD').value=ymd(new Date(x.s));$('fD').max=reportMonth?ymd(today):'';$('fS').value=hm(new Date(x.s));$('fE').value=x.e?hm(new Date(x.e)):'';$('fP').value=Math.round(x.p||0);$('fN').value=x.n||'';
   $('fH').value=cur?h2s(net(x)/60):'';setF(cur?(cur.h?'h':'t'):(S.em||'h'));
   $('fDel').style.display=cur?'':'none';$('fWarn').textContent='';$('dlg').showModal();if(fMode=='h'&&!cur)$('fH').focus()}
 $('addMan2').onclick=()=>openEntry();$('addMan').onclick=()=>{if(needW())return;go('list');renderAll();$('quick').scrollIntoView({block:'start'});setTimeout(()=>$('qH').focus(),300)};
@@ -901,12 +919,20 @@ const guideDialog=$('guideDlg'), guideVideo=$('guideVideo'), guideError=$('guide
 document.querySelectorAll('.guide-open').forEach(button=>button.addEventListener('click',()=>{
   guideError.hidden=true;
   guideDialog.showModal();
-  guideVideo.src='./guide-ru.mp4?v=voice-1';
+
 }));
+const guideChoices=[[$('guideStart'),'./guide-ru.mp4?v=voice-1'],[$('guideReport'),'./guide-report-ru.mp4?v=1']];
+guideChoices.forEach(([button,url])=>button.addEventListener('click',()=>{
+  if(button.getAttribute('aria-pressed')==='true'&&guideError.hidden)return;
+  guideVideo.pause();guideError.hidden=true;
+  guideChoices.forEach(([item])=>item.setAttribute('aria-pressed',String(item===button)));
+  guideVideo.hidden=false;guideVideo.src=url;
+})); 
 guideVideo.addEventListener('error',()=>{if(guideDialog.open)guideError.hidden=false});
 guideDialog.addEventListener('close',()=>{
   guideVideo.pause();
-  guideVideo.removeAttribute('src');
+  guideVideo.removeAttribute('src');guideVideo.hidden=true;
+  guideChoices.forEach(([button])=>button.setAttribute('aria-pressed','false'));
   guideVideo.load();
 });
 $('welcomeLang').onchange=e=>{S.lang=e.target.value;applyLang()};
