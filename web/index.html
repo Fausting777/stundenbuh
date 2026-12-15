@@ -182,6 +182,7 @@ td.n{font-variant-numeric:tabular-nums;font-weight:700}
 </style>
 <section class="view" id="v-more">
 <style>.sw{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:17px;color:var(--ink);font-weight:700}.row label.sw{white-space:normal;overflow:visible;font-size:15px}.sw input{width:28px;height:28px;min-height:0;flex:none;accent-color:var(--acc)}</style>
+<div class="set" id="guideHelp"><button type="button" class="g guide-open" data-t="guideButton"></button></div>
 <div class="set"><h2><span data-t="workers"></span> <span class="cnt" id="wkCnt"></span></h2>
 <form class="addf" id="addWkF"><label for="nWk" data-t="newWk"></label><div class="addr"><input id="nWk" autocomplete="off" data-tp="phWk"><button class="p" id="addWk" data-t="addWk"></button></div><p class="sub" data-t="hintWk"></p></form>
 <div id="wkRows"></div><p class="sub" data-t="sunNote"></p></div>
@@ -329,6 +330,15 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <div class="f1"><label for="welcomeLang" data-t="welcomeLang"></label><select id="welcomeLang"><option value="ru" selected>Русский</option><option value="de">Deutsch</option><option value="uk">Українська</option><option value="en">English</option></select></div>
 <h2 id="welcomeTitle" data-t="welcomeTitle"></h2><p data-t="welcomeText"></p>
 <div class="btns"><button type="button" class="p" id="welcomeFresh" data-t="welcomeFresh"></button><button type="button" class="g" id="welcomeDemo" data-t="welcomeDemo"></button></div>
+<button type="button" class="g guide-open" data-t="guideButton"></button>
+</dialog>
+<style>#welcomeDlg .guide-open,#guideHelp .guide-open,#guideDlg button{width:100%;margin-top:8px}#guideHelp .guide-open{margin-top:0}#guideDlg{max-width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto}#guideDlg video{display:block;width:100%;max-height:60dvh;background:#000;border-radius:10px}</style>
+<dialog id="guideDlg" aria-labelledby="guideTitle">
+<h2 id="guideTitle" data-t="guideButton"></h2>
+<p class="sub" data-t="guideLanguage"></p>
+<video id="guideVideo" controls playsinline preload="none" aria-labelledby="guideTitle"></video>
+<p id="guideError" class="sub" role="status" hidden data-t="guideError"></p>
+<form method="dialog"><button class="g" data-t="guideClose"></button></form>
 </dialog>
 <dialog id="dupDlg" aria-labelledby="dupTitle"><h2 id="dupTitle" data-t="dupTitle"></h2><p data-t="dupText"></p>
 <ul id="dupList" style="padding-inline-start:20px;max-height:34vh;overflow:auto"></ul>
@@ -540,6 +550,15 @@ function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}ca
  firstLaunch=true;return blank()}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}
 S=load();if(S.sun){S.workers.forEach(w=>w.sun=1);delete S.sun}
+const GUIDE_TEXT={
+ru:['Видеоинструкция','Видео на русском языке.','Закрыть','Не удалось загрузить видео. Проверьте подключение и попробуйте ещё раз.'],
+de:['Videoanleitung','Video auf Russisch.','Schließen','Das Video konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.'],
+uk:['Відеоінструкція','Відео російською мовою.','Закрити','Не вдалося завантажити відео. Перевірте з’єднання і спробуйте ще раз.'],
+en:['Video guide','Video in Russian.','Close','The video could not load. Check your connection and try again.']
+};
+for(const [lang, words] of Object.entries(GUIDE_TEXT)){
+  ['guideButton','guideLanguage','guideClose','guideError'].forEach((key,i)=>T[lang][key]=words[i]);
+}
 const t=k=>(T[S.lang]||T.de)[k]??T.de[k];
 const wk=id=>S.workers.find(w=>w.id==id),ob=id=>S.objects.find(o=>o.id==id);
 const loc=()=>({de:'de-DE',ru:'ru-RU',uk:'uk-UA',en:'en-GB'}[S.lang]);
@@ -875,6 +894,18 @@ $('lang').onchange=e=>{S.lang=e.target.value;save();applyLang()};
 function renderAll(){renderFilt();renderQuick();$('undoB').hidden=!S.lastBatch||!S.entries.some(x=>x.b==S.lastBatch);renderToday();renderList();renderReport();renderMore()}
 function tick(){const n=new Date();$('clock').textContent=n.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+hm(n);
   document.querySelectorAll('[data-run]').forEach(el=>{const x=S.entries.find(y=>y.id==el.dataset.run);if(x)el.textContent=clk(net(x))})}
+const guideDialog=$('guideDlg'), guideVideo=$('guideVideo'), guideError=$('guideError');
+document.querySelectorAll('.guide-open').forEach(button=>button.addEventListener('click',()=>{
+  guideError.hidden=true;
+  guideDialog.showModal();
+  guideVideo.src='./guide-ru.mp4';
+}));
+guideVideo.addEventListener('error',()=>{if(guideDialog.open)guideError.hidden=false});
+guideDialog.addEventListener('close',()=>{
+  guideVideo.pause();
+  guideVideo.removeAttribute('src');
+  guideVideo.load();
+});
 $('welcomeLang').onchange=e=>{S.lang=e.target.value;applyLang()};
 $('welcomeDlg').addEventListener('cancel',e=>e.preventDefault());
 function finishWelcome(demo){
