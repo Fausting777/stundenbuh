@@ -332,7 +332,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <div class="btns"><button type="button" class="p" id="welcomeFresh" data-t="welcomeFresh"></button><button type="button" class="g" id="welcomeDemo" data-t="welcomeDemo"></button></div>
 <button type="button" class="g guide-open" data-t="guideButton"></button>
 </dialog>
-<style>#welcomeDlg .guide-open,#guideHelp .guide-open,#guideDlg button{width:100%;margin-top:8px}#guideHelp .guide-open{margin-top:0}#guideDlg{max-width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto}#guideDlg video{display:block;width:100%;max-height:60dvh;background:#000;border-radius:10px}</style>
+<style>#welcomeDlg .guide-open,#guideHelp .guide-open,#guideDlg button{width:100%;margin-top:8px}#guideHelp .guide-open{margin-top:0}#welcomeDlg .guide-open,#guideHelp .guide-open{background:#b91c1c;border-color:#b91c1c;color:#fff}#welcomeDlg .guide-open:hover,#guideHelp .guide-open:hover{background:#991b1b;border-color:#991b1b}#guideDlg{max-width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto}#guideDlg video{display:block;width:100%;max-height:60dvh;background:#000;border-radius:10px}</style>
 <dialog id="guideDlg" aria-labelledby="guideTitle">
 <h2 id="guideTitle" data-t="guideButton"></h2>
 <p class="sub" data-t="guideLanguage"></p>
@@ -898,7 +898,7 @@ const guideDialog=$('guideDlg'), guideVideo=$('guideVideo'), guideError=$('guide
 document.querySelectorAll('.guide-open').forEach(button=>button.addEventListener('click',()=>{
   guideError.hidden=true;
   guideDialog.showModal();
-  guideVideo.src='./guide-ru.mp4';
+  guideVideo.src='./guide-ru.mp4?v=voice-1';
 }));
 guideVideo.addEventListener('error',()=>{if(guideDialog.open)guideError.hidden=false});
 guideDialog.addEventListener('close',()=>{
