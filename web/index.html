@@ -343,6 +343,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <button class="g" type="button" id="guideStart" aria-pressed="false"><span data-t="guideStartTitle"></span><small data-t="guideStartDesc"></small></button>
 <button class="g" type="button" id="guideReport" aria-pressed="false"><span data-t="guideReportTitle"></span><small data-t="guideReportDesc"></small></button>
 <button class="g" type="button" id="guideEntries" aria-pressed="false"><span data-t="guideEntriesTitle"></span><small data-t="guideEntriesDesc"></small></button>
+<button class="g" type="button" id="guideToday" aria-pressed="false"><span data-t="guideTodayTitle"></span><small data-t="guideTodayDesc"></small></button>
 </div>
 <video id="guideVideo" controls playsinline preload="none" aria-labelledby="guideTitle" hidden></video>
 <style>#guideDlg video[hidden]{display:none}#guideDlg .guide-picker button{height:auto;min-height:54px;padding:8px 12px;flex-direction:column;gap:4px}#guideDlg .guide-picker small{font-weight:500;line-height:1.35}#guideDlg .guide-picker button[aria-pressed=true]{border-color:var(--acc)}#rTable .report-edit{min-width:0;padding:0 10px}#reportAdd:disabled{opacity:.55;cursor:not-allowed}</style>
@@ -585,6 +586,15 @@ en:['Entries: quick entry and calendar','Log hours, choose a date, and find an e
 };
 for(const [lang, words] of Object.entries(ENTRIES_HELP)){
   ['guideEntriesTitle','guideEntriesDesc'].forEach((key,i)=>T[lang][key]=words[i]);
+}
+const TODAY_HELP={
+ru:['Сегодня: таймер смены','Как начать смену, поставить таймер на паузу и завершить смену'],
+de:['Heute: Schichttimer','Eine Schicht starten, den Timer pausieren und die Schicht beenden'],
+uk:['Сьогодні: таймер зміни','Як почати зміну, поставити таймер на паузу й завершити зміну'],
+en:['Today: shift timer','Start a shift, pause the timer, and end the shift']
+};
+for(const [lang, words] of Object.entries(TODAY_HELP)){
+  ['guideTodayTitle','guideTodayDesc'].forEach((key,i)=>T[lang][key]=words[i]);
 }
 const t=k=>(T[S.lang]||T.de)[k]??T.de[k];
 const wk=id=>S.workers.find(w=>w.id==id),ob=id=>S.objects.find(o=>o.id==id);
@@ -931,7 +941,7 @@ document.querySelectorAll('.guide-open').forEach(button=>button.addEventListener
   guideDialog.showModal();
 
 }));
-const guideChoices=[[$('guideStart'),'./guide-ru.mp4?v=soft-audio'],[$('guideReport'),'./guide-report-ru.mp4?v=soft-audio'],[$('guideEntries'),'./guide-entries-ru.mp4?v=1']];
+const guideChoices=[[$('guideStart'),'./guide-ru.mp4?v=soft-audio'],[$('guideReport'),'./guide-report-ru.mp4?v=soft-audio'],[$('guideEntries'),'./guide-entries-ru.mp4?v=1'],[$('guideToday'),'./guide-today-ru.mp4?v=1']];
 guideChoices.forEach(([button,url])=>button.addEventListener('click',()=>{
   if(button.getAttribute('aria-pressed')==='true'&&guideError.hidden)return;
   guideVideo.pause();guideError.hidden=true;
