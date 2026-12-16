@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StundenBuch</title>
-<meta name="claude:search" content="Mobile app for recording working hours in Germany: start, pause and stop a timer for each worker, assign hours to job sites, add or edit entries by hand. Checks breaks and rest periods under the German working time act and builds a monthly report with target hours, overtime, pay and CSV export. Interface in German, Russian, Ukrainian and English; a time sheet, Stundenzettel or Arbeitszeiterfassung app.">
+<meta name="claude:search" content="Mobile app for recording working hours in Germany: start, pause and stop a timer for each worker, add or edit entries by hand. Checks breaks and rest periods under the German working time act and builds a monthly report with target hours, overtime, pay and CSV export. Interface in German, Russian, Ukrainian and English; a time sheet, Stundenzettel or Arbeitszeiterfassung app.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#bfe3ee"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -76,7 +76,6 @@ main{padding-top:18px}
 
 <section class="view on" id="v-today">
 <div class="bar">
-<div><label for="obj" data-t="object"></label><select id="obj"></select></div>
 <button class="g" id="addMan" data-t="addManual"></button>
 </div>
 <div class="grid" id="cards"></div>
@@ -103,7 +102,6 @@ main{padding-top:18px}
 <div id="filt">
 <div class="mon"><button class="g" id="mPrev" aria-label="‹">‹</button><button class="g mbtn" id="mBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="mLbl"></span></button><button class="g" id="mNext" aria-label="›">›</button></div>
 <div class="chips" id="wChips" role="group"></div>
-<select id="oF" aria-label="Objekt"></select>
 </div>
 <section class="view" id="v-list">
 <style>
@@ -128,7 +126,6 @@ html{scroll-padding-top:96px}
 <div class="lbl" id="qWl" data-t="worker"></div><div class="chips" id="qW"></div>
 <div class="lbl" data-t="qWhen"></div><div class="chips" id="qDc"></div><input type="date" id="qD" aria-label="Datum">
 <div class="lbl" data-t="qHow"></div><div id="qHrs"><input id="qH" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Stunden"><span id="qU"></span></div><p class="sub" id="qEx" data-t="qEx"></p>
-<div class="lbl" data-t="object"></div><select id="qO"></select>
 <p id="qInfo"></p>
 <p class="sub" data-t="hoursOnlyNote"></p><button class="p" id="qSave"></button>
 </div>
@@ -233,7 +230,6 @@ td.n{font-variant-numeric:tabular-nums;font-weight:700}
 .set h2{margin-bottom:10px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .row .nm{grid-column:1/-1}.row label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.o{grid-template-columns:minmax(0,1fr) 44px}
 .row button{padding:0;border-color:var(--line)}
 #bkBox{width:100%;height:100px;font:13px monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0}
 </style>
@@ -243,9 +239,6 @@ td.n{font-variant-numeric:tabular-nums;font-weight:700}
 <div class="set"><h2><span data-t="workers"></span> <span class="cnt" id="wkCnt"></span></h2>
 <form class="addf" id="addWkF"><label for="nWk" data-t="newWk"></label><div class="addr"><input id="nWk" autocomplete="off" data-tp="phWk"><button class="p" id="addWk" data-t="addWk"></button></div><p class="sub" data-t="hintWk"></p></form>
 <div id="wkRows"></div><p class="sub" data-t="sunNote"></p></div>
-<div class="set"><h2><span data-t="objects"></span> <span class="cnt" id="obCnt"></span></h2>
-<form class="addf" id="addObF"><label for="nOb" data-t="newOb"></label><div class="addr"><input id="nOb" autocomplete="off" data-tp="phOb"><button class="p" id="addOb" data-t="addOb"></button></div></form>
-<div id="obRows"></div></div>
 <div class="set"><h2 data-t="backup"></h2><p class="sub" data-t="storeNote"></p>
 <div class="btns"><button class="g" id="bkCopy" data-t="copyBackup"></button><button class="g" id="bkImp" data-t="importBackup"></button></div>
 <textarea id="bkBox" aria-label="Backup JSON"></textarea>
@@ -264,7 +257,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 
 <dialog id="dlg"><form id="frm" method="dialog">
 <h2 id="dTitle" style="margin-bottom:12px"></h2>
-<div class="f2"><div><label for="fW" data-t="worker"></label><select id="fW"></select></div><div><label for="fO" data-t="object"></label><select id="fO"></select></div></div>
+<div class="f1"><label for="fW" data-t="worker"></label><select id="fW"></select></div>
 <div class="f1"><label for="fD" data-t="date"></label><input type="date" id="fD" required></div>
 <div class="seg" id="fSeg"><button type="button" data-e="h" data-t="modeH"></button><button type="button" data-e="t" data-t="modeT"></button></div>
 <div id="fHrs" class="f1"><label for="fH" data-t="hoursN"></label><input id="fH" inputmode="decimal" placeholder="8" autocomplete="off" style="font-size:24px;font-weight:800;min-height:56px"></div>
@@ -284,7 +277,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <dialog id="bdlg"><form id="bfrm" method="dialog">
 <h2 data-t="bTitle"></h2>
 <div class="seg"><button type="button" data-m="days" class="on" data-t="mDays"></button><button type="button" data-m="total" data-t="mTotal"></button></div>
-<div class="f2"><div><label for="bW" data-t="worker"></label><select id="bW"></select></div><div><label for="bO" data-t="object"></label><select id="bO"></select></div></div>
+<div class="f1"><label for="bW" data-t="worker"></label><select id="bW"></select></div>
 <div id="bDays">
 <div class="f2"><div><label for="bF" data-t="dFrom"></label><input type="date" id="bF"></div><div><label for="bT" data-t="dTo"></label><input type="date" id="bT"></div></div>
 <div class="chips" id="bWd"></div>
@@ -368,7 +361,6 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <div class="cal" id="pCal"></div>
 <div class="pleg"><span data-t="pLegSel"></span><span class="l2" data-t="pLegHas"></span></div>
 <div class="pq"><button type="button" class="g" id="pAll" data-t="pAll"></button><button type="button" class="g" id="pClr" data-t="pClr"></button></div></div>
-<div class="ps"><div class="st"><span data-t="object"></span></div><select id="pO"></select></div>
 <details><summary data-t="pTotQ"></summary><p class="sub" data-t="pTotHint"></p><div class="ptot"><input id="pT" inputmode="decimal" autocomplete="off" placeholder="160"><button type="button" class="g" id="pDist" data-t="pDist"></button></div></details>
 </div>
 <div class="pf"><div class="sum"><span data-t="pSumL"></span><b id="pSum"></b></div><button class="p" id="pSave" data-t="save"></button></div>
@@ -393,7 +385,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 #welcomeDlg .guide-open,#guideHelp .guide-open,#guideDlg button{width:100%;margin-top:8px}#guideHelp .guide-open{margin-top:0}#welcomeDlg .guide-open,#guideHelp .guide-open{background:#b91c1c;border-color:#b91c1c;color:#fff}#welcomeDlg .guide-open:hover,#guideHelp .guide-open:hover{background:#991b1b;border-color:#991b1b}#guideDlg{max-width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto}#guideDlg video{display:block;width:100%;max-height:60dvh;background:#000;border-radius:10px}</style>
 <dialog id="guideDlg" aria-labelledby="guideTitle">
 <h2 id="guideTitle" data-t="guideButton"></h2>
-<p class="sub" data-t="guideLanguage"></p>
+<p class="sub" data-t="guideLanguage"></p><p class="sub" data-t="guideUpdate"></p>
 <div class="guide-picker" aria-label="Videos" role="group">
 <button class="g" type="button" id="guideStart" aria-pressed="false"><span data-t="guideStartTitle"></span><small data-t="guideStartDesc"></small></button>
 <button class="g" type="button" id="guideReport" aria-pressed="false"><span data-t="guideReportTitle"></span><small data-t="guideReportDesc"></small></button>
@@ -489,7 +481,6 @@ dialog h2{font-size:21px;margin-bottom:16px!important}
 
 /* Team: kleinere Knöpfe, klares Löschen */
 .row{grid-template-columns:repeat(3,minmax(0,1fr))}
-.row.o{grid-template-columns:minmax(0,1fr) auto}
 .row button{width:auto}
 .rdel{display:flex;justify-content:flex-end}
 button.del{min-height:38px;font-size:14px;padding:0 14px;border:1.5px solid var(--acc);color:var(--acc);background:none;border-radius:10px;gap:6px}
@@ -528,16 +519,16 @@ button.del:active{background:var(--acc);color:#fff}
 <script>
 {
 const T={
-de:{today:'Heute',entries:'Einträge',report:'Bericht',more:'Team',start:'Start',pause:'Pause',resume:'Weiter',stop:'Feierabend',running:'Läuft',paused:'Pause',off:'Aus',todayTotal:'Heute gesamt',object:'Baustelle / Objekt',noObject:'— ohne Objekt —',addManual:'+ Eintrag nachtragen',newEntry:'+ Neuer Eintrag',editEntry:'Eintrag bearbeiten',date:'Datum',from:'Beginn',to:'Ende',breakMin:'Pause (Min.)',worker:'Mitarbeiter',note:'Notiz',save:'Speichern',cancel:'Abbrechen',del:'Löschen',month:'Monat',all:'Alle',ist:'Ist-Stunden',soll:'Soll-Stunden',diff:'Überstunden',pay:'Lohn brutto',days:'Arbeitstage',copyCsv:'CSV kopieren',copied:'In die Zwischenablage kopiert',workers:'Mitarbeiter',objects:'Baustellen / Objekte',add:'+ Hinzufügen',name:'Name',rate:'€/Std.',sollDay:'Std./Tag',backup:'Datensicherung',copyBackup:'Backup kopieren',importBackup:'Backup einlesen',importOk:'Backup eingelesen',importBad:'Ungültiges Backup',clearSample:'Beispieldaten löschen',wB6:'Über 6 Std. Arbeit: mind. 30 Min. Pause (§ 4 ArbZG)',wB9:'Über 9 Std. Arbeit: mind. 45 Min. Pause (§ 4 ArbZG)',w10:'Mehr als 10 Std. Arbeit am Tag (§ 3 ArbZG)',wSun:'Sonntag / Feiertag – Beschäftigungsverbot (§ 9 ArbZG)',wRest:'Weniger als 11 Std. Ruhezeit (§ 5 ArbZG)',wMin:'Stundenlohn unter Mindestlohn',wEnd:'Ende vor Beginn – wird als nächster Tag gezählt',empty:'Keine Einträge in diesem Monat',confirmDel:'Eintrag löschen?',confirmClr:'Alle Beispieldaten löschen?',h:'Std.',sample:'Beispieldaten zum Ausprobieren – unter „Team“ löschen.',storeNote:'Die Daten bleiben nur auf diesem Gerät. Backup regelmäßig kopieren und z. B. per Messenger an sich selbst senden.',docNote:'§ 17 MiLoG: Bei Minijobs und im Baugewerbe Beginn, Ende und Dauer der Arbeitszeit spätestens bis zum 7. Kalendertag nach dem Arbeitstag aufzeichnen und mind. 2 Jahre aufbewahren. Soll-Stunden: Mo–Fr ohne Berliner Feiertage.',tbl:['Datum','Zeit','Pause','Netto','Objekt'],net:'netto',now:'jetzt',startedAt:'seit'},
-ru:{today:'Сегодня',entries:'Записи',report:'Отчёт',more:'Команда',start:'Старт',pause:'Пауза',resume:'Дальше',stop:'Конец смены',running:'Работает',paused:'Пауза',off:'Не работает',todayTotal:'Сегодня всего',object:'Объект',noObject:'— без объекта —',addManual:'+ Добавить вручную',newEntry:'+ Новая запись',editEntry:'Изменить запись',date:'Дата',from:'Начало',to:'Конец',breakMin:'Пауза (мин)',worker:'Работник',note:'Заметка',save:'Сохранить',cancel:'Отмена',del:'Удалить',month:'Месяц',all:'Все',ist:'Отработано',soll:'Норма',diff:'Сверхурочные',pay:'Зарплата брутто',days:'Рабочих дней',copyCsv:'Копировать CSV',copied:'Скопировано',workers:'Работники',objects:'Объекты',add:'+ Добавить',name:'Имя',rate:'€/час',sollDay:'Часов/день',backup:'Резервная копия',copyBackup:'Копировать бэкап',importBackup:'Загрузить бэкап',importOk:'Бэкап загружен',importBad:'Неверный бэкап',clearSample:'Удалить примеры',wB6:'Больше 6 ч работы: пауза мин. 30 мин (§ 4 ArbZG)',wB9:'Больше 9 ч работы: пауза мин. 45 мин (§ 4 ArbZG)',w10:'Больше 10 ч работы в день (§ 3 ArbZG)',wSun:'Воскресенье / праздник — работа запрещена (§ 9 ArbZG)',wRest:'Отдых между сменами меньше 11 ч (§ 5 ArbZG)',wMin:'Ставка ниже минимальной оплаты',wEnd:'Конец раньше начала — считается следующий день',empty:'Нет записей за этот месяц',confirmDel:'Удалить запись?',confirmClr:'Удалить все примеры?',h:'ч',sample:'Примеры для теста — удалить можно в разделе «Команда».',storeNote:'Данные хранятся только на этом устройстве. Регулярно копируйте бэкап и отправляйте себе, например, в мессенджер.',docNote:'§ 17 MiLoG: для Minijob и в строительстве начало, конец и длительность работы нужно записать не позднее 7-го календарного дня после рабочего дня и хранить минимум 2 года. Норма: пн–пт без праздников Берлина.',tbl:['Дата','Время','Пауза','Нетто','Объект'],net:'нетто',now:'сейчас',startedAt:'с'},
-uk:{today:'Сьогодні',entries:'Записи',report:'Звіт',more:'Команда',start:'Старт',pause:'Пауза',resume:'Далі',stop:'Кінець зміни',running:'Працює',paused:'Пауза',off:'Не працює',todayTotal:'Сьогодні всього',object:"Об'єкт",noObject:"— без об'єкта —",addManual:'+ Додати вручну',newEntry:'+ Новий запис',editEntry:'Змінити запис',date:'Дата',from:'Початок',to:'Кінець',breakMin:'Пауза (хв)',worker:'Працівник',note:'Нотатка',save:'Зберегти',cancel:'Скасувати',del:'Видалити',month:'Місяць',all:'Усі',ist:'Відпрацьовано',soll:'Норма',diff:'Понаднормові',pay:'Зарплата брутто',days:'Робочих днів',copyCsv:'Копіювати CSV',copied:'Скопійовано',workers:'Працівники',objects:"Об'єкти",add:'+ Додати',name:"Ім'я",rate:'€/год',sollDay:'Год/день',backup:'Резервна копія',copyBackup:'Копіювати бекап',importBackup:'Завантажити бекап',importOk:'Бекап завантажено',importBad:'Невірний бекап',clearSample:'Видалити приклади',wB6:'Понад 6 год роботи: пауза мін. 30 хв (§ 4 ArbZG)',wB9:'Понад 9 год роботи: пауза мін. 45 хв (§ 4 ArbZG)',w10:'Понад 10 год роботи на день (§ 3 ArbZG)',wSun:'Неділя / свято — робота заборонена (§ 9 ArbZG)',wRest:'Відпочинок між змінами менше 11 год (§ 5 ArbZG)',wMin:'Ставка нижча за мінімальну оплату',wEnd:'Кінець раніше початку — рахується наступний день',empty:'Немає записів за цей місяць',confirmDel:'Видалити запис?',confirmClr:'Видалити всі приклади?',h:'год',sample:'Приклади для тесту — видалити можна в розділі «Команда».',storeNote:'Дані зберігаються лише на цьому пристрої. Регулярно копіюйте бекап і надсилайте собі, наприклад, у месенджер.',docNote:'§ 17 MiLoG: для Minijob і в будівництві початок, кінець і тривалість роботи треба записати не пізніше 7-го календарного дня після робочого дня і зберігати щонайменше 2 роки. Норма: пн–пт без свят Берліна.',tbl:['Дата','Час','Пауза','Нетто',"Об'єкт"],net:'нетто',now:'зараз',startedAt:'з'},
-en:{today:'Today',entries:'Entries',report:'Report',more:'Team',start:'Start',pause:'Break',resume:'Resume',stop:'Clock out',running:'Working',paused:'On break',off:'Off',todayTotal:'Today total',object:'Job site',noObject:'— no site —',addManual:'+ Add entry by hand',newEntry:'+ New entry',editEntry:'Edit entry',date:'Date',from:'Start',to:'End',breakMin:'Break (min)',worker:'Worker',note:'Note',save:'Save',cancel:'Cancel',del:'Delete',month:'Month',all:'All',ist:'Hours worked',soll:'Target hours',diff:'Overtime',pay:'Gross pay',days:'Days worked',copyCsv:'Copy CSV',copied:'Copied to clipboard',workers:'Workers',objects:'Job sites',add:'+ Add',name:'Name',rate:'€/h',sollDay:'h/day',backup:'Backup',copyBackup:'Copy backup',importBackup:'Load backup',importOk:'Backup loaded',importBad:'Invalid backup',clearSample:'Delete sample data',wB6:'Over 6 h work: at least 30 min break (§ 4 ArbZG)',wB9:'Over 9 h work: at least 45 min break (§ 4 ArbZG)',w10:'More than 10 h work in a day (§ 3 ArbZG)',wSun:'Sunday / public holiday — work not allowed (§ 9 ArbZG)',wRest:'Less than 11 h rest between shifts (§ 5 ArbZG)',wMin:'Hourly rate below minimum wage',wEnd:'End before start — counted as next day',empty:'No entries this month',confirmDel:'Delete this entry?',confirmClr:'Delete all sample data?',h:'h',sample:'Sample data to try it out — delete it under “Team”.',storeNote:'Data stays on this device only. Copy the backup regularly and send it to yourself, e.g. by messenger.',docNote:'§ 17 MiLoG: for mini-jobs and in construction, record start, end and duration of work by the 7th calendar day after the workday and keep it for at least 2 years. Target hours: Mon–Fri excluding Berlin public holidays.',tbl:['Date','Time','Break','Net','Site'],net:'net',now:'now',startedAt:'since'}
+de:{today:'Heute',entries:'Einträge',report:'Bericht',more:'Team',start:'Start',pause:'Pause',resume:'Weiter',stop:'Feierabend',running:'Läuft',paused:'Pause',off:'Aus',todayTotal:'Heute gesamt',addManual:'+ Eintrag nachtragen',newEntry:'+ Neuer Eintrag',editEntry:'Eintrag bearbeiten',date:'Datum',from:'Beginn',to:'Ende',breakMin:'Pause (Min.)',worker:'Mitarbeiter',note:'Notiz',save:'Speichern',cancel:'Abbrechen',del:'Löschen',month:'Monat',all:'Alle',ist:'Ist-Stunden',soll:'Soll-Stunden',diff:'Überstunden',pay:'Lohn brutto',days:'Arbeitstage',copyCsv:'CSV kopieren',copied:'In die Zwischenablage kopiert',workers:'Mitarbeiter',add:'+ Hinzufügen',name:'Name',rate:'€/Std.',sollDay:'Std./Tag',backup:'Datensicherung',copyBackup:'Backup kopieren',importBackup:'Backup einlesen',importOk:'Backup eingelesen',importBad:'Ungültiges Backup',clearSample:'Beispieldaten löschen',wB6:'Über 6 Std. Arbeit: mind. 30 Min. Pause (§ 4 ArbZG)',wB9:'Über 9 Std. Arbeit: mind. 45 Min. Pause (§ 4 ArbZG)',w10:'Mehr als 10 Std. Arbeit am Tag (§ 3 ArbZG)',wSun:'Sonntag / Feiertag – Beschäftigungsverbot (§ 9 ArbZG)',wRest:'Weniger als 11 Std. Ruhezeit (§ 5 ArbZG)',wMin:'Stundenlohn unter Mindestlohn',wEnd:'Ende vor Beginn – wird als nächster Tag gezählt',empty:'Keine Einträge in diesem Monat',confirmDel:'Eintrag löschen?',confirmClr:'Alle Beispieldaten löschen?',h:'Std.',sample:'Beispieldaten zum Ausprobieren – unter „Team“ löschen.',storeNote:'Die Daten bleiben nur auf diesem Gerät. Backup regelmäßig kopieren und z. B. per Messenger an sich selbst senden.',docNote:'§ 17 MiLoG: Bei Minijobs und im Baugewerbe Beginn, Ende und Dauer der Arbeitszeit spätestens bis zum 7. Kalendertag nach dem Arbeitstag aufzeichnen und mind. 2 Jahre aufbewahren. Soll-Stunden: Mo–Fr ohne Berliner Feiertage.',tbl:['Datum','Zeit','Pause'],net:'netto',now:'jetzt',startedAt:'seit'},
+ru:{today:'Сегодня',entries:'Записи',report:'Отчёт',more:'Команда',start:'Старт',pause:'Пауза',resume:'Дальше',stop:'Конец смены',running:'Работает',paused:'Пауза',off:'Не работает',todayTotal:'Сегодня всего',addManual:'+ Добавить вручную',newEntry:'+ Новая запись',editEntry:'Изменить запись',date:'Дата',from:'Начало',to:'Конец',breakMin:'Пауза (мин)',worker:'Работник',note:'Заметка',save:'Сохранить',cancel:'Отмена',del:'Удалить',month:'Месяц',all:'Все',ist:'Отработано',soll:'Норма',diff:'Сверхурочные',pay:'Зарплата брутто',days:'Рабочих дней',copyCsv:'Копировать CSV',copied:'Скопировано',workers:'Работники',add:'+ Добавить',name:'Имя',rate:'€/час',sollDay:'Часов/день',backup:'Резервная копия',copyBackup:'Копировать бэкап',importBackup:'Загрузить бэкап',importOk:'Бэкап загружен',importBad:'Неверный бэкап',clearSample:'Удалить примеры',wB6:'Больше 6 ч работы: пауза мин. 30 мин (§ 4 ArbZG)',wB9:'Больше 9 ч работы: пауза мин. 45 мин (§ 4 ArbZG)',w10:'Больше 10 ч работы в день (§ 3 ArbZG)',wSun:'Воскресенье / праздник — работа запрещена (§ 9 ArbZG)',wRest:'Отдых между сменами меньше 11 ч (§ 5 ArbZG)',wMin:'Ставка ниже минимальной оплаты',wEnd:'Конец раньше начала — считается следующий день',empty:'Нет записей за этот месяц',confirmDel:'Удалить запись?',confirmClr:'Удалить все примеры?',h:'ч',sample:'Примеры для теста — удалить можно в разделе «Команда».',storeNote:'Данные хранятся только на этом устройстве. Регулярно копируйте бэкап и отправляйте себе, например, в мессенджер.',docNote:'§ 17 MiLoG: для Minijob и в строительстве начало, конец и длительность работы нужно записать не позднее 7-го календарного дня после рабочего дня и хранить минимум 2 года. Норма: пн–пт без праздников Берлина.',tbl:['Дата','Время','Пауза'],net:'нетто',now:'сейчас',startedAt:'с'},
+uk:{today:'Сьогодні',entries:'Записи',report:'Звіт',more:'Команда',start:'Старт',pause:'Пауза',resume:'Далі',stop:'Кінець зміни',running:'Працює',paused:'Пауза',off:'Не працює',todayTotal:'Сьогодні всього',addManual:'+ Додати вручну',newEntry:'+ Новий запис',editEntry:'Змінити запис',date:'Дата',from:'Початок',to:'Кінець',breakMin:'Пауза (хв)',worker:'Працівник',note:'Нотатка',save:'Зберегти',cancel:'Скасувати',del:'Видалити',month:'Місяць',all:'Усі',ist:'Відпрацьовано',soll:'Норма',diff:'Понаднормові',pay:'Зарплата брутто',days:'Робочих днів',copyCsv:'Копіювати CSV',copied:'Скопійовано',workers:'Працівники',add:'+ Додати',name:"Ім'я",rate:'€/год',sollDay:'Год/день',backup:'Резервна копія',copyBackup:'Копіювати бекап',importBackup:'Завантажити бекап',importOk:'Бекап завантажено',importBad:'Невірний бекап',clearSample:'Видалити приклади',wB6:'Понад 6 год роботи: пауза мін. 30 хв (§ 4 ArbZG)',wB9:'Понад 9 год роботи: пауза мін. 45 хв (§ 4 ArbZG)',w10:'Понад 10 год роботи на день (§ 3 ArbZG)',wSun:'Неділя / свято — робота заборонена (§ 9 ArbZG)',wRest:'Відпочинок між змінами менше 11 год (§ 5 ArbZG)',wMin:'Ставка нижча за мінімальну оплату',wEnd:'Кінець раніше початку — рахується наступний день',empty:'Немає записів за цей місяць',confirmDel:'Видалити запис?',confirmClr:'Видалити всі приклади?',h:'год',sample:'Приклади для тесту — видалити можна в розділі «Команда».',storeNote:'Дані зберігаються лише на цьому пристрої. Регулярно копіюйте бекап і надсилайте собі, наприклад, у месенджер.',docNote:'§ 17 MiLoG: для Minijob і в будівництві початок, кінець і тривалість роботи треба записати не пізніше 7-го календарного дня після робочого дня і зберігати щонайменше 2 роки. Норма: пн–пт без свят Берліна.',tbl:['Дата','Час','Пауза'],net:'нетто',now:'зараз',startedAt:'з'},
+en:{today:'Today',entries:'Entries',report:'Report',more:'Team',start:'Start',pause:'Break',resume:'Resume',stop:'Clock out',running:'Working',paused:'On break',off:'Off',todayTotal:'Today total',addManual:'+ Add entry by hand',newEntry:'+ New entry',editEntry:'Edit entry',date:'Date',from:'Start',to:'End',breakMin:'Break (min)',worker:'Worker',note:'Note',save:'Save',cancel:'Cancel',del:'Delete',month:'Month',all:'All',ist:'Hours worked',soll:'Target hours',diff:'Overtime',pay:'Gross pay',days:'Days worked',copyCsv:'Copy CSV',copied:'Copied to clipboard',workers:'Workers',add:'+ Add',name:'Name',rate:'€/h',sollDay:'h/day',backup:'Backup',copyBackup:'Copy backup',importBackup:'Load backup',importOk:'Backup loaded',importBad:'Invalid backup',clearSample:'Delete sample data',wB6:'Over 6 h work: at least 30 min break (§ 4 ArbZG)',wB9:'Over 9 h work: at least 45 min break (§ 4 ArbZG)',w10:'More than 10 h work in a day (§ 3 ArbZG)',wSun:'Sunday / public holiday — work not allowed (§ 9 ArbZG)',wRest:'Less than 11 h rest between shifts (§ 5 ArbZG)',wMin:'Hourly rate below minimum wage',wEnd:'End before start — counted as next day',empty:'No entries this month',confirmDel:'Delete this entry?',confirmClr:'Delete all sample data?',h:'h',sample:'Sample data to try it out — delete it under “Team”.',storeNote:'Data stays on this device only. Copy the backup regularly and send it to yourself, e.g. by messenger.',docNote:'§ 17 MiLoG: for mini-jobs and in construction, record start, end and duration of work by the 7th calendar day after the workday and keep it for at least 2 years. Target hours: Mon–Fri excluding Berlin public holidays.',tbl:['Date','Time','Break'],net:'net',now:'now',startedAt:'since'}
 };
 const T2={
-de:{thisMonth:'Dieser Monat',allObj:'Alle Objekte',norm:'Monatsnorm',balToday:'Saldo bis heute',left:'Noch bis zur Norm',over:'Über der Norm',perDay:'Nötig pro Arbeitstag',wdLeft:'Arbeitstage übrig',done:'Norm erfüllt',normM:'Std./Monat',auto:'auto',plus:'Überstunden',minus:'Minusstunden',onTrack:'Im Plan',worked:'gearbeitet',of:'von',todayMark:'Strich = Soll bis heute',team:'Team'},
-ru:{thisMonth:'Этот месяц',allObj:'Все объекты',norm:'Норма месяца',balToday:'Баланс на сегодня',left:'Осталось до нормы',over:'Сверх нормы',perDay:'Нужно в рабочий день',wdLeft:'рабочих дней осталось',done:'Норма выполнена',normM:'Часов/мес.',auto:'авто',plus:'Переработка',minus:'Недоработка',onTrack:'По плану',worked:'отработано',of:'из',todayMark:'Черта = норма на сегодня',team:'Команда'},
-uk:{thisMonth:'Цей місяць',allObj:"Усі об'єкти",norm:'Норма місяця',balToday:'Баланс на сьогодні',left:'Залишилось до норми',over:'Понад норму',perDay:'Потрібно на робочий день',wdLeft:'робочих днів залишилось',done:'Норму виконано',normM:'Год/міс.',auto:'авто',plus:'Переробка',minus:'Недоробка',onTrack:'За планом',worked:'відпрацьовано',of:'з',todayMark:'Риска = норма на сьогодні',team:'Команда'},
-en:{thisMonth:'This month',allObj:'All sites',norm:'Monthly target',balToday:'Balance to date',left:'Left to reach target',over:'Above target',perDay:'Needed per workday',wdLeft:'Workdays left',done:'Target reached',normM:'h/month',auto:'auto',plus:'Overtime',minus:'Hours short',onTrack:'On track',worked:'worked',of:'of',todayMark:'Line = target to date',team:'Team'}};
+de:{thisMonth:'Dieser Monat',norm:'Monatsnorm',balToday:'Saldo bis heute',left:'Noch bis zur Norm',over:'Über der Norm',perDay:'Nötig pro Arbeitstag',wdLeft:'Arbeitstage übrig',done:'Norm erfüllt',normM:'Std./Monat',auto:'auto',plus:'Überstunden',minus:'Minusstunden',onTrack:'Im Plan',worked:'gearbeitet',of:'von',todayMark:'Strich = Soll bis heute',team:'Team'},
+ru:{thisMonth:'Этот месяц',norm:'Норма месяца',balToday:'Баланс на сегодня',left:'Осталось до нормы',over:'Сверх нормы',perDay:'Нужно в рабочий день',wdLeft:'рабочих дней осталось',done:'Норма выполнена',normM:'Часов/мес.',auto:'авто',plus:'Переработка',minus:'Недоработка',onTrack:'По плану',worked:'отработано',of:'из',todayMark:'Черта = норма на сегодня',team:'Команда'},
+uk:{thisMonth:'Цей місяць',norm:'Норма місяця',balToday:'Баланс на сьогодні',left:'Залишилось до норми',over:'Понад норму',perDay:'Потрібно на робочий день',wdLeft:'робочих днів залишилось',done:'Норму виконано',normM:'Год/міс.',auto:'авто',plus:'Переробка',minus:'Недоробка',onTrack:'За планом',worked:'відпрацьовано',of:'з',todayMark:'Риска = норма на сьогодні',team:'Команда'},
+en:{thisMonth:'This month',norm:'Monthly target',balToday:'Balance to date',left:'Left to reach target',over:'Above target',perDay:'Needed per workday',wdLeft:'Workdays left',done:'Target reached',normM:'h/month',auto:'auto',plus:'Overtime',minus:'Hours short',onTrack:'On track',worked:'worked',of:'of',todayMark:'Line = target to date',team:'Team'}};
 const T3={de:{excel:'Excel herunterladen',xlsBusy:'Excel wird erstellt …',xlsOk:'Excel-Datei gespeichert',xlsNo:'Download hier nicht möglich – im Browser öffnen',xlsFail:'Excel konnte nicht erstellt werden'},
 ru:{excel:'Скачать Excel',xlsBusy:'Создаю Excel …',xlsOk:'Файл Excel сохранён',xlsNo:'Здесь скачать нельзя — откройте в браузере',xlsFail:'Не удалось создать Excel'},
 uk:{excel:'Завантажити Excel',xlsBusy:'Створюю Excel …',xlsOk:'Файл Excel збережено',xlsNo:'Тут завантажити не можна — відкрийте в браузері',xlsFail:'Не вдалося створити Excel'},
@@ -578,10 +569,10 @@ for(const l in T9)Object.assign(T2[l],T9[l]);
 const T10={de:{delWk:'Alle seine Einträge werden auch gelöscht.'},ru:{delWk:'Все его записи тоже удалятся.'},uk:{delWk:'Усі його записи теж видаляться.'},en:{delWk:'All their entries will be deleted too.'}};
 for(const l in T10)Object.assign(T2[l],T10[l]);
 const T11={
-de:{newWk:'Neuer Mitarbeiter',phWk:'Name, z. B. Oleg',addWk:'+ Hinzufügen',hintWk:'Stundenlohn und Stunden pro Tag danach unten in der Karte ändern.',newOb:'Neues Objekt / neue Baustelle',phOb:'z. B. Hauptstr. 5',addOb:'+ Hinzufügen',addedWk:'{n} hinzugefügt',addedOb:'Objekt „{n}“ hinzugefügt'},
-ru:{newWk:'Новый работник',phWk:'Имя, напр. Олег',addWk:'+ Добавить',hintWk:'Ставку и часы в день потом можно изменить ниже в карточке.',newOb:'Новый объект',phOb:'Напр. Hauptstr. 5',addOb:'+ Добавить',addedWk:'{n} добавлен',addedOb:'Объект «{n}» добавлен'},
-uk:{newWk:'Новий працівник',phWk:'Ім\'я, напр. Олег',addWk:'+ Додати',hintWk:'Ставку й години на день потім можна змінити нижче в картці.',newOb:"Новий об'єкт",phOb:'Напр. Hauptstr. 5',addOb:'+ Додати',addedWk:'{n} додано',addedOb:"Об'єкт «{n}» додано"},
-en:{newWk:'New worker',phWk:'Name, e.g. Oleg',addWk:'+ Add',hintWk:'Change hourly rate and hours per day below in the card afterwards.',newOb:'New job site',phOb:'e.g. Hauptstr. 5',addOb:'+ Add',addedWk:'{n} added',addedOb:'Site “{n}” added'}};
+de:{newWk:'Neuer Mitarbeiter',phWk:'Name, z. B. Oleg',addWk:'+ Hinzufügen',hintWk:'Stundenlohn und Stunden pro Tag danach unten in der Karte ändern.',addedWk:'{n} hinzugefügt'},
+ru:{newWk:'Новый работник',phWk:'Имя, напр. Олег',addWk:'+ Добавить',hintWk:'Ставку и часы в день потом можно изменить ниже в карточке.',addedWk:'{n} добавлен'},
+uk:{newWk:'Новий працівник',phWk:'Ім\'я, напр. Олег',addWk:'+ Додати',hintWk:'Ставку й години на день потім можна змінити нижче в картці.',addedWk:'{n} додано'},
+en:{newWk:'New worker',phWk:'Name, e.g. Oleg',addWk:'+ Add',hintWk:'Change hourly rate and hours per day below in the card afterwards.',addedWk:'{n} added'}};
 for(const l in T11)Object.assign(T2[l],T11[l]);
 const T12={de:{noWk:'Noch keine Mitarbeiter. Zuerst einen Mitarbeiter anlegen.',addWk1:'+ Mitarbeiter anlegen'},ru:{noWk:'Пока нет работников. Сначала добавьте работника.',addWk1:'+ Добавить работника'},uk:{noWk:'Поки немає працівників. Спочатку додайте працівника.',addWk1:'+ Додати працівника'},en:{noWk:'No workers yet. Add a worker first.',addWk1:'+ Add a worker'}};
 for(const l in T12)Object.assign(T2[l],T12[l]);
@@ -603,19 +594,25 @@ const ym=d=>ymd(d).slice(0,7);
 let S,L;
 function seed(){
   const w=[{id:'w1',name:'Ich',rate:20,soll:8,x:1},{id:'w2',name:'Andrii',rate:16.5,soll:8,x:1},{id:'w3',name:'Max',rate:13.9,soll:8,x:1}];
-  const o=[{id:'o1',name:'Wohnung Mitte',x:1},{id:'o2',name:'Baustelle Nord',x:1}];
   const e=[],now=new Date();
   for(let i=1;i<=12;i++){const d=new Date(now);d.setDate(now.getDate()-i);const wd=d.getDay();if(wd==0||wd==6||ym(d)!=ym(now))continue;
     w.forEach((x,j)=>{const s=new Date(d);s.setHours(7+(j==2?1:0),j*15,0,0);const len=(8.5+((i+j)%3)*.5)*60+30;const en=new Date(+s+len*M);
-      e.push({id:uid(),w:x.id,o:o[(i+j)%2].id,s:+s,e:+en,p:(i==3&&j==1)?15:45,n:'',x:1})})}
-  return {v:1,lang:'de',obj:'o1',workers:w,objects:o,entries:e};
+      e.push({id:uid(),w:x.id,s:+s,e:+en,p:(i==3&&j==1)?15:45,n:'',x:1})})}
+  return {v:1,lang:'de',workers:w,entries:e};
 }
 let firstLaunch=false;
-const blank=(lang='ru')=>({v:1,lang,obj:'',workers:[],objects:[],entries:[]});
+const blank=(lang='ru')=>({v:1,lang,workers:[],entries:[]});
 function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(_){return blank()}
  firstLaunch=true;return blank()}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}
 S=load();if(S.sun){S.workers.forEach(w=>w.sun=1);delete S.sun}
+const GUIDE_UPDATE={
+ru:'Ролики записаны на предыдущей версии. Если показан выбор объекта, пропусти этот шаг: теперь учёт ведётся только по сотрудникам.',
+de:'Die Videos zeigen eine ältere Version. Die Objektauswahl kannst du überspringen: Zeiten werden jetzt nur pro Mitarbeiter erfasst.',
+uk:'Ролики записано у попередній версії. Якщо показано вибір об’єкта, пропусти цей крок: тепер облік ведеться лише за працівниками.',
+en:'These videos show an earlier version. Skip the job site step: hours are now tracked by worker only.'
+};
+for(const [lang, word] of Object.entries(GUIDE_UPDATE))T[lang].guideUpdate=word;
 const GUIDE_TEXT={
 ru:['Видеоинструкция','Видео на русском языке.','Закрыть','Не удалось загрузить видео. Проверьте подключение и попробуйте ещё раз.'],
 de:['Videoanleitung','Video auf Russisch.','Schließen','Das Video konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.'],
@@ -660,7 +657,7 @@ const REPORT_TABLE_TEXT={
 };
 for(const [lang, words] of Object.entries(REPORT_TABLE_TEXT))['reportSort','reportNewest','reportOldest','reportTableTotal','reportActions'].forEach((key,i)=>T[lang][key]=words[i]);
 const t=k=>(T[S.lang]||T.de)[k]??T.de[k];
-const wk=id=>S.workers.find(w=>w.id==id),ob=id=>S.objects.find(o=>o.id==id);
+const wk=id=>S.workers.find(w=>w.id==id);
 const loc=()=>({de:'de-DE',ru:'ru-RU',uk:'uk-UA',en:'en-GB'}[S.lang]);
 const fh=m=>(m/60).toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
 const hhmm=m=>{m=Math.max(0,Math.round(m));return Math.floor(m/60)+':'+p2(m%60)};
@@ -696,7 +693,7 @@ function applyLang(){document.documentElement.lang=S.lang;$('lang').value=S.lang
   $('lang').setAttribute('aria-label',t('welcomeLang'));renderAll();tick()}
 function opts(sel,list,first){const v=sel.value;sel.innerHTML=(first?`<option value="">${esc(first)}</option>`:'')+list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if([...sel.options].some(o=>o.value==v))sel.value=v}
 /* Heute */
-function renderToday(){if(!S.workers.length){opts($('obj'),S.objects,t('noObject'));$('cards').innerHTML=`<div class="noWk"><p>${t('noWk')}</p><button class="p goWk" type="button">${t('addWk1')}</button></div>`;return}opts($('obj'),S.objects,t('noObject'));$('obj').value=S.obj||'';
+function renderToday(){if(!S.workers.length){$('cards').innerHTML=`<div class="noWk"><p>${t('noWk')}</p><button class="p goWk" type="button">${t('addWk1')}</button></div>`;return}
   const now=Date.now(),td=ymd(new Date());
   $('cards').innerHTML=S.workers.map(w=>{const r=S.entries.find(x=>x.w==w.id&&!x.e);
     const day=S.entries.filter(x=>x.w==w.id&&ymd(new Date(x.s))==td),tot=day.reduce((a,x)=>a+net(x,now),0);
@@ -704,31 +701,29 @@ function renderToday(){if(!S.workers.length){opts($('obj'),S.objects,t('noObject
     const b=r?`<button data-a="${r.ps?'res':'pau'}" data-w="${w.id}" class="g">${t(r.ps?'resume':'pause')}</button><button data-a="stop" data-w="${w.id}" class="p">${t('stop')}</button>`:`<button data-a="start" data-w="${w.id}" class="p">${t('start')}</button>`;
     return `<div class="wk ${st}"><div class="top"><h3>${esc(w.name)}</h3><span class="chip">${t(r?(r.ps?'paused':'running'):'off')}</span></div>
     <div class="big" data-run="${r?r.id:''}">${r?clk(net(r,now)):'0:00:00'}</div>
-    <div class="sub">${r?`${t('startedAt')} ${clockEntry(r,r.s)}${r.o&&ob(r.o)?' · '+esc(ob(r.o).name):''}${r.p?' · '+t('pause')+' '+pauseDisplay(r):''}`:`${t('todayTotal')}: <b>${duration(tot,day.some(x=>x.timer))} ${t('h')}</b>`}</div>
+    <div class="sub">${r?`${t('startedAt')} ${clockEntry(r,r.s)}${r.p?' · '+t('pause')+' '+pauseDisplay(r):''}`:`${t('todayTotal')}: <b>${duration(tot,day.some(x=>x.timer))} ${t('h')}</b>`}</div>
     ${(()=>{const c=calc(w,ym(new Date()));return `<div class="mrow"><span>${t('norm')}</span><span><b>${fh(c.ist)}</b> / ${fh(c.norm)} ${t('h')}</span><b class="${cls(c.bal)}">${sg(c.bal)}</b></div>`})()}
     <div class="btns">${b}</div></div>`}).join('')}
 const clk=m=>{const s=Math.max(0,Math.floor(m*60+1e-7));return Math.floor(s/3600)+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)};
 document.addEventListener('click',e=>{if(e.target.closest('.goWk')){go('more');renderAll();setTimeout(()=>$('nWk').focus(),200)}});
 $('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.w,r=S.entries.find(x=>x.w==w&&!x.e),now=second(Date.now());
   if(r&&r.timer===undefined){r.timer=r.s%M!==0||!!r.ps||!Number.isInteger(r.p||0)?1:0;if(r.timer){r.s=second(r.s);if(r.ps)r.ps=second(r.ps);r.p=roundedPause(r)}}
-  if(b.dataset.a=='start'&&!r)S.entries.push({id:uid(),w,o:S.obj||'',s:now,e:0,p:0,n:'',timer:1});
+  if(b.dataset.a=='start'&&!r)S.entries.push({id:uid(),w,s:now,e:0,p:0,n:'',timer:1});
   if(r&&b.dataset.a=='pau')r.ps=now;
   if(r&&b.dataset.a=='res'){r.p=(r.p||0)+(now-r.ps)/M;r.ps=0}
   if(r&&b.dataset.a=='stop'){if(r.ps){r.p=(r.p||0)+(now-r.ps)/M;r.ps=0}if(r.timer){r.e=now;r.p=roundedPause(r)}else{r.s=Math.floor(r.s/M)*M;r.e=Math.floor(now/M)*M;r.p=Math.round(r.p)}
     if(net(r)<(r.timer?1/60:1)){S.entries=S.entries.filter(x=>x!==r);toast(r.timer?shortTimer[S.lang]||shortTimer.en:t('tooShort'))}else{const ws=warns(r);toast(ws.length?ws[0]:t('saved')+' '+duration(net(r),r.timer)+' '+t('h'))}}
   save();renderAll()});
-$('obj').onchange=e=>{S.obj=e.target.value;save()};
 /* Filter */
-const F={m:ym(new Date()),w:'',o:''};
+const F={m:ym(new Date()),w:''};
 function renderFilt(){const [y,mo]=F.m.split('-').map(Number);$('mLbl').textContent=new Date(y,mo-1,1).toLocaleDateString(loc(),{month:'long',year:'numeric'});
-  if(F.w&&!wk(F.w))F.w='';if(F.o&&!ob(F.o))F.o='';
+  if(F.w&&!wk(F.w))F.w='';
   $('wChips').innerHTML=[{id:'',name:t('all')},...S.workers].map(w=>`<button data-w="${esc(w.id)}" class="${F.w==w.id?'on':''}" aria-pressed="${F.w==w.id}">${esc(w.name)}</button>`).join('');
-  opts($('oF'),S.objects,t('allObj'));$('oF').value=F.o}
+}
 const shiftM=n=>{const [y,mo]=F.m.split('-').map(Number);F.m=ym(new Date(y,mo-1+n,1));$('csvBox').style.display='none';renderAll()};
 $('mPrev').onclick=()=>shiftM(-1);$('mNext').onclick=()=>shiftM(1);$('mNow').onclick=()=>{F.m=ym(new Date());$('mdlg').close();renderAll()};
 $('wChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.w=b.dataset.w;$('csvBox').style.display='none';renderAll()}});
-$('oF').onchange=e=>{F.o=e.target.value;renderAll()};
-const inF=x=>ym(new Date(x.s))==F.m&&(!F.w||x.w==F.w)&&(!F.o||x.o==F.o);
+const inF=x=>ym(new Date(x.s))==F.m&&(!F.w||x.w==F.w);
 /* Liste */
 function renderList(){
   const es=S.entries.filter(inF).sort((a,b)=>b.s-a.s);
@@ -737,10 +732,10 @@ function renderList(){
   $('list').innerHTML=Object.entries(by).map(([d,xs])=>{const dt=new Date(d+'T12:00');
     return `<div class="day"><span>${dt.toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit'})}</span><span>${duration(xs.reduce((a,x)=>a+net(x),0),xs.some(x=>x.timer))} ${t('h')}</span></div>`+
     xs.map(x=>{
-      const ws=x.e?warns(x):[], worker=wk(x.w)?.name||'?', site=ob(x.o)?.name, range=entryRange(x), total=duration(net(x),x.timer);
+      const ws=x.e?warns(x):[], worker=wk(x.w)?.name||'?', range=entryRange(x), total=duration(net(x),x.timer);
       return `<article class="ent entry-card" data-id="${esc(x.id)}">
         <div class="entry-info">
-          <div class="entry-worker">${esc(worker)}${site?` <span>· ${esc(site)}</span>`:''}</div>
+          <div class="entry-worker">${esc(worker)}</div>
           <div class="entry-time"><span class="t">${esc(range)}</span>${x.p?`<span>${t('pause')} ${pauseDisplay(x)}</span>`:''}</div>
           ${x.n?`<div class="entry-note">${esc(x.n)}</div>`:''}
           ${ws.map(msg=>`<span class="warn">⚠ ${esc(msg)}</span>`).join('')}
@@ -794,11 +789,11 @@ function renderReport(){
   $('reportShown').innerHTML=`${t('reportTableTotal')}: <strong>${duration(es.reduce((sum,x)=>sum+net(x),0),es.some(x=>x.timer))} ${t('h')}</strong>`;
   $('rTable').innerHTML=es.length?`<table class="report-table" role="table" aria-label="${t('report')}"><thead role="rowgroup"><tr role="row">
     <th scope="col" role="columnheader" aria-sort="${desc?'descending':'ascending'}">${h[0]}</th>
-    <th scope="col" role="columnheader">${t('worker')} / ${h[4]}</th><th scope="col" role="columnheader">${h[1]}</th>
+    <th scope="col" role="columnheader">${t('worker')}</th><th scope="col" role="columnheader">${h[1]}</th>
     <th scope="col" role="columnheader">${h[2]}</th><th scope="col" role="columnheader">${t('worked')}</th><th scope="col" role="columnheader">${t('reportActions')}</th></tr></thead>
-    <tbody role="rowgroup">${rows.map(x=>{const d=new Date(x.s),site=ob(x.o)?.name;return `<tr role="row" data-id="${esc(x.id)}">
+    <tbody role="rowgroup">${rows.map(x=>{const d=new Date(x.s);return `<tr role="row" data-id="${esc(x.id)}">
       <td class="rt-date" role="cell">${d.toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit'})}</td>
-      <td class="rt-staff" role="cell"><strong>${esc(wk(x.w)?.name||'?')}</strong>${site?`<span>${esc(site)}</span>`:''}</td>
+      <td class="rt-staff" role="cell"><strong>${esc(wk(x.w)?.name||'?')}</strong></td>
       <td class="rt-time" role="cell"><span class="rt-mob" aria-hidden="true">${h[1]}</span>${esc(entryRange(x))}</td>
       <td class="rt-pause" role="cell"><span class="rt-mob" aria-hidden="true">${h[2]}</span>${x.p?pauseDisplay(x):'—'}</td>
       <td class="rt-net" role="cell">${duration(net(x),x.timer)} <span class="rt-unit">${t('h')}</span></td>
@@ -817,8 +812,8 @@ $('rTable').addEventListener('click',e=>{
 });
 $('team').addEventListener('click',e=>{const b=e.target.closest('.tm');if(b){F.w=b.dataset.w;renderAll();scrollTo(0,0)}});
 $('copyCsv').onclick=async()=>{const es=renderReport(),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
-  const rows=[['Datum','Mitarbeiter','Objekt','Beginn','Ende','Pause (Min.)','Netto (Std.)','Stundenlohn','Betrag','Notiz'].join(';')].concat(es.map(x=>{const d=new Date(x.s),w=wk(x.w),n=net(x)/60,r=+w?.rate||0;
-    return [d.toLocaleDateString('de-DE'),q(w?.name),q(ob(x.o)?.name||''),(x.h?'':clockEntry(x,x.s)),(x.h?'':clockEntry(x,x.e)),(x.h?'':x.timer?roundedPause(x).toFixed(6).replace('.',','):roundedPause(x)),n.toFixed(x.timer?6:2).replace('.',','),r.toFixed(2).replace('.',','),(n*r).toFixed(2).replace('.',','),q(x.n)].join(';')}));
+  const rows=[['Datum','Mitarbeiter','Beginn','Ende','Pause (Min.)','Netto (Std.)','Stundenlohn','Betrag','Notiz'].join(';')].concat(es.map(x=>{const d=new Date(x.s),w=wk(x.w),n=net(x)/60,r=+w?.rate||0;
+    return [d.toLocaleDateString('de-DE'),q(w?.name),(x.h?'':clockEntry(x,x.s)),(x.h?'':clockEntry(x,x.e)),(x.h?'':x.timer?roundedPause(x).toFixed(6).replace('.',','):roundedPause(x)),n.toFixed(x.timer?6:2).replace('.',','),r.toFixed(2).replace('.',','),(n*r).toFixed(2).replace('.',','),q(x.n)].join(';')}));
   const txt=rows.join('\n');$('csvBox').value=txt;$('csvBox').style.display='block';
   try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(_){$('csvBox').select()}};
 /* Excel */
@@ -830,23 +825,23 @@ function sheet(X,rows,cols,fmt){const s=X.utils.aoa_to_sheet(rows);s['!cols']=co
   const rg=X.utils.decode_range(s['!ref']);for(let R=0;R<=rg.e.r;R++)for(const [c,z] of Object.entries(fmt)){const a=X.utils.encode_cell({r:R,c:+c});if(s[a]&&s[a].t=='n')s[a].z=z}return s}
 $('xlsx').onclick=async()=>{const btn=$('xlsx');if(btn.disabled)return;btn.disabled=true;toast(t('xlsBusy'));
   try{const X=await loadXL(),[y,mo]=F.m.split('-').map(Number),mon=new Date(y,mo-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'});
-    const ws=F.w?[wk(F.w)]:S.workers,H='0.00',E='#,##0.00 "€"',wb=X.utils.book_new(),objN=F.o?' · Objekt: '+(ob(F.o)?.name||''):'';
-    const sum=[['Arbeitszeitnachweis '+mon+objN],['Stand: '+new Date().toLocaleString('de-DE')],[],['Mitarbeiter','Monatsnorm (Std.)','Ist (Std.)','Saldo bis heute (Std.)','Noch bis Norm (Std.)','Über Norm (Std.)','Arbeitstage','Stundenlohn','Lohn brutto']];
+    const ws=F.w?[wk(F.w)]:S.workers,H='0.00',E='#,##0.00 "€"',wb=X.utils.book_new();
+    const sum=[['Arbeitszeitnachweis '+mon],['Stand: '+new Date().toLocaleString('de-DE')],[],['Mitarbeiter','Monatsnorm (Std.)','Ist (Std.)','Saldo bis heute (Std.)','Noch bis Norm (Std.)','Über Norm (Std.)','Arbeitstage','Stundenlohn','Lohn brutto']];
     let tot=[0,0,0,0,0,0,0];
     ws.forEach(w=>{const c=calc(w,F.m),v=[c.norm/60,c.ist/60,c.bal/60,c.left/60,c.over/60,c.days,0,c.pay].map(r2);sum.push([w.name,v[0],v[1],v[2],v[3],v[4],v[5],+w.rate||0,v[7]]);[0,1,2,3,4,5].forEach(i=>tot[i]+=v[i]);tot[6]+=v[7]});
     if(ws.length>1)sum.push(['Summe',...tot.slice(0,6).map(r2),'',r2(tot[6])]);
     sum.push([],['Soll: Mo–Fr ohne gesetzliche Feiertage Berlin, sofern keine Monatsnorm eingetragen. Aufzeichnung nach § 17 MiLoG / § 16 Abs. 2 ArbZG.']);
     X.utils.book_append_sheet(wb,sheet(X,sum,[22,16,11,18,17,14,11,12,14],{1:H,2:H,3:H,4:H,5:H,7:E,8:E}),'Übersicht');
-    const head=['Datum','Tag','Mitarbeiter','Objekt','Beginn','Ende','Pause (Min.)','Netto (Std.)','Stundenlohn','Betrag','Hinweise','Notiz'];
-    const row=x=>{const d=new Date(x.s),w=wk(x.w),n=x.timer?net(x)/60:r2(net(x)/60),r=+w?.rate||0;return [d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),d.toLocaleDateString('de-DE',{weekday:'short'}),w?.name||'',ob(x.o)?.name||'',x.h?'':clockEntry(x,x.s),x.h?'':x.e?clockEntry(x,x.e):'läuft',x.h?'':roundedPause(x),n,r,r2(n*r),x.e?warns(x).join(' | '):'',x.n||'']};
-    const cols=[11,5,16,18,10,10,14,14,11,11,40,24],fm={7:H,8:E,9:E};
-    const detail=(rows,entries,offset)=>{const sh=sheet(X,rows,cols,fm);entries.forEach((x,i)=>{if(x.timer){sh['G'+(offset+i)].z='0.######';sh['H'+(offset+i)].z='0.000000'}});return sh};
+    const head=['Datum','Tag','Mitarbeiter','Beginn','Ende','Pause (Min.)','Netto (Std.)','Stundenlohn','Betrag','Hinweise','Notiz'];
+    const row=x=>{const d=new Date(x.s),w=wk(x.w),n=x.timer?net(x)/60:r2(net(x)/60),r=+w?.rate||0;return [d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),d.toLocaleDateString('de-DE',{weekday:'short'}),w?.name||'',x.h?'':clockEntry(x,x.s),x.h?'':x.e?clockEntry(x,x.e):'läuft',x.h?'':roundedPause(x),n,r,r2(n*r),x.e?warns(x).join(' | '):'',x.n||'']};
+    const cols=[11,5,16,10,10,14,14,11,11,40,24],fm={6:H,7:E,8:E};
+    const detail=(rows,entries,offset)=>{const sh=sheet(X,rows,cols,fm);entries.forEach((x,i)=>{if(x.timer){sh['F'+(offset+i)].z='0.######';sh['G'+(offset+i)].z='0.000000'}});return sh};
     const all=S.entries.filter(x=>inF(x)&&ws.some(w=>w.id==x.w)).sort((a,b)=>a.s-b.s);
     X.utils.book_append_sheet(wb,detail([head,...all.map(row)],all,2),'Alle Einträge');
     const used=new Set(['Übersicht','Alle Einträge']);
     ws.forEach(w=>{const es=all.filter(x=>x.w==w.id);if(!es.length)return;const c=calc(w,F.m);
       let nm=(w.name||'MA').replace(/[\\/?*\[\]:]/g,'').slice(0,28)||'MA';while(used.has(nm))nm=nm.slice(0,26)+'_'+used.size;used.add(nm);
-      const rows=[['Stundenzettel '+w.name+' · '+mon],[],head,...es.map(row),[],['','','','','','','Summe',r2(c.ist/60),'',r2(c.pay)],['','','','','','','Norm',r2(c.norm/60)],['','','','','','','Saldo',r2(c.bal/60)],[],[],['Unterschrift Arbeitnehmer: ____________________','','','','','','Unterschrift Arbeitgeber: ____________________']];
+      const rows=[['Stundenzettel '+w.name+' · '+mon],[],head,...es.map(row),[],['','','','','','Summe',r2(c.ist/60),'',r2(c.pay)],['','','','','','Norm',r2(c.norm/60)],['','','','','','Saldo',r2(c.bal/60)],[],[],['Unterschrift Arbeitnehmer: ____________________','','','','','','Unterschrift Arbeitgeber: ____________________']];
       X.utils.book_append_sheet(wb,detail(rows,es,4),nm)});
     const buf=X.write(wb,{bookType:'xlsx',type:'array'}),fn='Stunden_'+F.m+'_'+(F.w?(wk(F.w)?.name||'MA').replace(/[^\p{L}\p{N}_-]+/gu,'_'):'Alle')+'.xlsx';
     if(window.AndroidBridge){const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));window.AndroidBridge.saveFile(fn,btoa(b),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');toast(t('xlsOk'));return}
@@ -855,22 +850,20 @@ $('xlsx').onclick=async()=>{const btn=$('xlsx');if(btn.disabled)return;btn.disab
     else{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();toast(t('xlsOk'))}catch(_){toast(t('xlsNo'))}}
   }catch(_){toast(t('xlsFail'))}finally{btn.disabled=false}};
 /* Team & Daten */
-function renderMore(){$('wkCnt').textContent=S.workers.length;$('obCnt').textContent=S.objects.length;addOk();document.querySelectorAll('[data-tp]').forEach(i=>i.placeholder=t(i.dataset.tp));
-  $('wkRows').innerHTML=S.workers.map(w=>`<div class="row" data-id="${w.id}"><div class="nm"><label>${t('name')}</label><input data-k="name" value="${esc(w.name)}"></div><div><label>${t('rate')}</label><input data-k="rate" type="number" step="0.01" inputmode="decimal" value="${esc(w.rate)}"></div><div><label>${t('sollDay')}</label><input data-k="soll" type="number" step="0.5" inputmode="decimal" value="${esc(w.soll)}"></div><div><label>${t('normM')}</label><input data-k="norm" type="number" step="1" inputmode="decimal" placeholder="${Math.round(wdays(ym(new Date())).length*(+w.soll||0))}" value="${esc(w.norm||'')}"></div><label class="sw nm"><input type="checkbox" data-k="sun" ${w.sun?'checked':''}><span>${t('sunW')}</span></label><div class="nm rdel"><button type="button" class="del" data-del="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>${t('del')} ${esc(w.name)}</button></div></div>`).join('');
-  $('obRows').innerHTML=S.objects.map(o=>`<div class="row o" data-id="${o.id}"><div><label>${t('name')}</label><input data-k="name" value="${esc(o.name)}"></div><button type="button" class="del" data-del="o" aria-label="${t('del')} ${esc(o.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>${t('del')}</button></div>`).join('')}
+function renderMore(){$('wkCnt').textContent=S.workers.length;addOk();document.querySelectorAll('[data-tp]').forEach(i=>i.placeholder=t(i.dataset.tp));
+  $('wkRows').innerHTML=S.workers.map(w=>`<div class="row" data-id="${w.id}"><div class="nm"><label>${t('name')}</label><input data-k="name" value="${esc(w.name)}"></div><div><label>${t('rate')}</label><input data-k="rate" type="number" step="0.01" inputmode="decimal" value="${esc(w.rate)}"></div><div><label>${t('sollDay')}</label><input data-k="soll" type="number" step="0.5" inputmode="decimal" value="${esc(w.soll)}"></div><div><label>${t('normM')}</label><input data-k="norm" type="number" step="1" inputmode="decimal" placeholder="${Math.round(wdays(ym(new Date())).length*(+w.soll||0))}" value="${esc(w.norm||'')}"></div><label class="sw nm"><input type="checkbox" data-k="sun" ${w.sun?'checked':''}><span>${t('sunW')}</span></label><div class="nm rdel"><button type="button" class="del" data-del="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>${t('del')} ${esc(w.name)}</button></div></div>`).join('')}
 function edRows(box,list){box.addEventListener('change',e=>{const r=e.target.closest('.row'),it=list().find(x=>x.id==r.dataset.id);if(!it)return;const k=e.target.dataset.k;it[k]=k=='sun'?(e.target.checked?1:0):k=='name'?e.target.value.trim()||'?':+e.target.value;if(k=='norm'&&!it.norm)delete it.norm;delete it.x;save();renderToday()});
   box.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.closest('.row').dataset.id,arr=list();
     ask(t('del')+' „'+(arr.find(x=>x.id==id)?.name||'')+'“?'+(b.dataset.del=='w'?' '+t('delWk'):''),()=>{arr.splice(arr.findIndex(x=>x.id==id),1);if(b.dataset.del=='w')S.entries=S.entries.filter(x=>x.w!=id);save();renderAll()})})}
-edRows($('wkRows'),()=>S.workers);edRows($('obRows'),()=>S.objects);
+edRows($('wkRows'),()=>S.workers);
 function flash(box,id){const r=box.querySelector(`.row[data-id="${id}"]`);if(r){r.classList.add('new');r.scrollIntoView({block:'center'});setTimeout(()=>r.classList.remove('new'),2500)}}
-const addOk=()=>{$('addWk').disabled=!$('nWk').value.trim();$('addOb').disabled=!$('nOb').value.trim()};
-$('nWk').oninput=$('nOb').oninput=addOk;
+const addOk=()=>{$('addWk').disabled=!$('nWk').value.trim()};
+$('nWk').oninput=addOk;
 $('addWkF').addEventListener('submit',e=>{e.preventDefault();const n=$('nWk').value.trim();if(!n)return;const id=uid();S.workers.push({id,name:n,rate:13.9,soll:8});$('nWk').value='';addOk();save();renderAll();flash($('wkRows'),id);toast(fmtT('addedWk',{n}))});
-$('addObF').addEventListener('submit',e=>{e.preventDefault();const n=$('nOb').value.trim();if(!n)return;const id=uid();S.objects.push({id,name:n});$('nOb').value='';addOk();save();renderAll();flash($('obRows'),id);toast(fmtT('addedOb',{n}))});
 $('bkCopy').onclick=async()=>{const s=JSON.stringify(S);$('bkBox').value=s;try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch(_){$('bkBox').select()}};
 $('bkImp').onclick=()=>{try{const d=JSON.parse($('bkBox').value);if(!Array.isArray(d.workers)||!Array.isArray(d.entries))throw 0;S=d;save();applyLang();toast(t('importOk'))}catch(_){toast(t('importBad'))}};
-$('clrSample').onclick=()=>ask(t('confirmClr'),()=>{S.entries=S.entries.filter(x=>!x.x);S.workers=S.workers.filter(w=>!w.x);S.objects=S.objects.filter(o=>!o.x);
-  S.obj='';save();applyLang()});
+$('clrSample').onclick=()=>ask(t('confirmClr'),()=>{S.entries=S.entries.filter(x=>!x.x);S.workers=S.workers.filter(w=>!w.x);
+  save();applyLang()});
 /* Dialoge */
 let cur=null;
 const pH=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;if(v.includes(':')){const [a,b]=v.split(':');return (+a||0)+(+b||0)/60}return +v||0};
@@ -879,10 +872,10 @@ let fMode='h';
 function setF(m){fMode=m;document.querySelectorAll('#fSeg button').forEach(b=>b.classList.toggle('on',b.dataset.e==m));$('fHrs').hidden=$('fHoursNote').hidden=m!='h';$('fTim').hidden=m=='h'}
 $('fSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.e)});
 function needW(){if(S.workers.length)return false;go('more');renderAll();setTimeout(()=>$('nWk').focus(),200);toast(t('noWk'));return true}
-function openEntry(id, reportMonth){if(!id&&needW())return;cur=id?S.entries.find(x=>x.id==id):null;if(id&&!cur)return;opts($('fW'),S.workers);opts($('fO'),S.objects,t('noObject'));
-  const today=new Date(),now=reportMonth&&reportMonth<ym(today)?new Date(reportMonth+'-01T12:00'):today,x=cur||{w:(F.w||S.workers[0].id),o:(reportMonth&&F.o)||S.obj||'',s:new Date(now.getFullYear(),now.getMonth(),now.getDate(),7).getTime(),e:new Date(now.getFullYear(),now.getMonth(),now.getDate(),15,30).getTime(),p:30,n:''};
+function openEntry(id, reportMonth){if(!id&&needW())return;cur=id?S.entries.find(x=>x.id==id):null;if(id&&!cur)return;opts($('fW'),S.workers);
+  const today=new Date(),now=reportMonth&&reportMonth<ym(today)?new Date(reportMonth+'-01T12:00'):today,x=cur||{w:(F.w||S.workers[0].id),s:new Date(now.getFullYear(),now.getMonth(),now.getDate(),7).getTime(),e:new Date(now.getFullYear(),now.getMonth(),now.getDate(),15,30).getTime(),p:30,n:''};
   $('dTitle').textContent=t(cur?'editEntry':'newEntry').replace('+ ','');
-  $('fW').value=x.w;$('fO').value=x.o||'';$('fD').value=ymd(new Date(x.s));$('fD').max=reportMonth?ymd(today):'';$('fS').value=hm(new Date(x.s));$('fE').value=x.e?hm(new Date(x.e)):'';$('fP').value=Math.round(x.p||0);$('fN').value=x.n||'';
+  $('fW').value=x.w;$('fD').value=ymd(new Date(x.s));$('fD').max=reportMonth?ymd(today):'';$('fS').value=hm(new Date(x.s));$('fE').value=x.e?hm(new Date(x.e)):'';$('fP').value=Math.round(x.p||0);$('fN').value=x.n||'';
   $('fH').value=cur?h2s(net(x)/60):'';setF(cur?(cur.h?'h':'t'):(S.em||'h'));
   $('fDel').style.display=cur?'':'none';$('fWarn').textContent='';$('dlg').showModal();if(fMode=='h'&&!cur)$('fH').focus()}
 $('addMan2').onclick=()=>openEntry();$('addMan').onclick=()=>{if(needW())return;go('list');renderAll();$('quick').scrollIntoView({block:'start'});setTimeout(()=>$('qH').focus(),300)};
@@ -908,7 +901,7 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();
   const existing=(!source||source.w!==worker||ymd(new Date(source.s))!==day)?dayEntries(worker,day,source?.id):[];
   if(fMode=='h'){const hr=pH($('fH').value);if(!(hr>0&&hr<=24)||!$('fD').value){$('fWarn').textContent=t('badH');return}
     const s=new Date($('fD').value+'T'+(cur?.h?hm(new Date(cur.s)):'08:00')),x=cur||{id:uid()};
-    const draft={w:worker,o:$('fO').value,s:+s,e:+s+Math.round(hr*60)*M,p:0,h:1,timer:0,n:$('fN').value.trim()};
+    const draft={w:worker,s:+s,e:+s+Math.round(hr*60)*M,p:0,h:1,timer:0,n:$('fN').value.trim()};
     reviewDay(existing,()=>{Object.assign(x,draft);delete x.x;delete x.ps;
       if(!source){S.em=mode;S.entries.push(x)}save();$('dlg').close();renderAll();const ws=warns(x);toast(ws.length?ws[0]:t('saved')+' '+hhmm(net(x))+' '+t('h'))},true);return}
   const start=$('fS').value||'07:00',end=$('fE').value,s=new Date(day+'T'+start);if(isNaN(s))return;
@@ -920,7 +913,7 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();
     else{const stop=new Date(day+'T'+end);if(stop<=s){stop.setDate(stop.getDate()+1);toast(t('wEnd'))}en=+stop}
     if(en<=s){const stop=new Date(day+'T'+end);stop.setDate(stop.getDate()+1);en=+stop}
   }
-  const pause=Math.max(0,Math.round(+$('fP').value||0)),x=source||{id:uid()},draft={w:worker,o:$('fO').value,s:+s,e:en,p:source?.timer&&pause===Math.round(source.p||0)?source.p||0:pause,timer:source?.timer||0,n:$('fN').value.trim()};
+  const pause=Math.max(0,Math.round(+$('fP').value||0)),x=source||{id:uid()},draft={w:worker,s:+s,e:en,p:source?.timer&&pause===Math.round(source.p||0)?source.p||0:pause,timer:source?.timer||0,n:$('fN').value.trim()};
   const overlaps=S.entries.filter(y=>y.id!==source?.id&&y.w===worker&&!y.h&&+s<(y.e||Infinity)&&y.s<(en||Infinity));
   const allow=()=>{Object.assign(x,draft);delete x.x;delete x.h;
     if(!en&&!source&&S.entries.some(y=>y.w==x.w&&!y.e))x.e=+s+8*36e5;
@@ -934,7 +927,7 @@ function reviewDay(entries,add,fromForm=false){
     const row=document.createElement('li'),b=document.createElement('button');
     const d=new Date(x.s);
     row.style.marginBottom='0.5rem';
-    row.append([d.toLocaleDateString(loc()),x.h?t('noTime'):(clockEntry(x,x.s)+' – '+(x.e?clockEntry(x,x.e):t('now'))),duration(net(x),x.timer)+' '+t('h'),ob(x.o)?.name].filter(Boolean).join(' · ')+' ');
+    row.append([d.toLocaleDateString(loc()),x.h?t('noTime'):(clockEntry(x,x.s)+' – '+(x.e?clockEntry(x,x.e):t('now'))),duration(net(x),x.timer)+' '+t('h')].filter(Boolean).join(' · ')+' ');
     b.type='button';b.className='g';b.textContent=t('dupEdit');b.onclick=()=>{$('dupDlg').close();if(fromForm)$('dlg').close();openEntry(x.id)};row.append(b);list.append(row);
   });
   $('dupCancel').onclick=()=>$('dupDlg').close();
@@ -944,10 +937,10 @@ function reviewDay(entries,add,fromForm=false){
 function ask(msg,yes){$('cMsg').textContent=msg;$('cdlg').showModal();$('cYes').onclick=()=>{$('cdlg').close();yes()};$('cNo').onclick=()=>$('cdlg').close()}
 let tt;function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(tt);tt=setTimeout(()=>el.style.display='none',3500)}
 const HS={
-de:{hTitle:'So geht es – in 6 Schritten',hOk:'Verstanden',st:[['Oben {Heute} öffnen. Baustelle auswählen.'],['Arbeit beginnt → {Start} drücken.'],['Pause → {*Pause}. Weiter arbeiten → {*Weiter}.'],['Arbeit fertig → {Feierabend}.'],['Vergessen? {*Einträge} → Tag wählen → Stunden wählen → {Speichern}.'],['{*Bericht}: grün = Plus-Stunden, rot = Minus-Stunden. {Excel herunterladen} für die Buchhaltung.']]},
-ru:{hTitle:'Как пользоваться — 6 шагов',hOk:'Понятно',st:[['Вверху откройте {Сегодня}. Выберите объект.'],['Начали работать → нажмите {Старт}.'],['Перерыв → {*Пауза}. Снова работаете → {*Дальше}.'],['Закончили → {Конец смены}.'],['Забыли нажать? {*Записи} → выберите день → выберите часы → {Сохранить}.'],['{*Отчёт}: зелёное = переработка, красное = недоработка. {Скачать Excel} — для бухгалтерии.']]},
-uk:{hTitle:'Як користуватися — 6 кроків',hOk:'Зрозуміло',st:[['Угорі відкрийте {Сьогодні}. Виберіть об\'єкт.'],['Почали працювати → натисніть {Старт}.'],['Перерва → {*Пауза}. Знову працюєте → {*Далі}.'],['Закінчили → {Кінець зміни}.'],['Забули натиснути? {*Записи} → виберіть день → виберіть години → {Зберегти}.'],['{*Звіт}: зелене = переробка, червоне = недоробка. {Завантажити Excel} — для бухгалтерії.']]},
-en:{hTitle:'How it works — 6 steps',hOk:'Got it',st:[['Open {Today} at the top. Pick the job site.'],['Start working → press {Start}.'],['Break → {*Break}. Back to work → {*Resume}.'],['Done → {Clock out}.'],['Forgot? {*Entries} → pick the day → pick the hours → {Save}.'],['{*Report}: green = extra hours, red = hours short. {Download Excel} for accounting.']]}};
+de:{hTitle:'So geht es – in 6 Schritten',hOk:'Verstanden',st:[['Oben {Heute} öffnen. Mitarbeiter auswählen.'],['Arbeit beginnt → {Start} drücken.'],['Pause → {*Pause}. Weiter arbeiten → {*Weiter}.'],['Arbeit fertig → {Feierabend}.'],['Vergessen? {*Einträge} → Tag wählen → Stunden wählen → {Speichern}.'],['{*Bericht}: grün = Plus-Stunden, rot = Minus-Stunden. {Excel herunterladen} für die Buchhaltung.']]},
+ru:{hTitle:'Как пользоваться — 6 шагов',hOk:'Понятно',st:[['Вверху откройте {Сегодня}. Найдите нужного сотрудника.'],['Начали работать → нажмите {Старт}.'],['Перерыв → {*Пауза}. Снова работаете → {*Дальше}.'],['Закончили → {Конец смены}.'],['Забыли нажать? {*Записи} → выберите день → выберите часы → {Сохранить}.'],['{*Отчёт}: зелёное = переработка, красное = недоработка. {Скачать Excel} — для бухгалтерии.']]},
+uk:{hTitle:'Як користуватися — 6 кроків',hOk:'Зрозуміло',st:[['Угорі відкрийте {Сьогодні}. Знайдіть потрібного працівника.'],['Почали працювати → натисніть {Старт}.'],['Перерва → {*Пауза}. Знову працюєте → {*Далі}.'],['Закінчили → {Кінець зміни}.'],['Забули натиснути? {*Записи} → виберіть день → виберіть години → {Зберегти}.'],['{*Звіт}: зелене = переробка, червоне = недоробка. {Завантажити Excel} — для бухгалтерії.']]},
+en:{hTitle:'How it works — 6 steps',hOk:'Got it',st:[['Open {Today} at the top. Find the worker.'],['Start working → press {Start}.'],['Break → {*Break}. Back to work → {*Resume}.'],['Done → {Clock out}.'],['Forgot? {*Entries} → pick the day → pick the hours → {Save}.'],['{*Report}: green = extra hours, red = hours short. {Download Excel} for accounting.']]}};
 function showHelp(){const L=HS[S.lang]||HS.de;$('hdlg').querySelector('h2').textContent=L.hTitle;$('hOk').textContent=L.hOk;
   $('hSteps').innerHTML=L.st.map((s,i)=>`<li><span class="n">${i+1}</span><span class="p">${esc(s[0]).replace(/\{(\*?)([^}]+)\}/g,(_,g,x)=>`<b class="${g?'g':''}">${x}</b>`)}</span></li>`).join('');
   $('hdlg').showModal()}
@@ -978,14 +971,14 @@ function bPlan(){const w=$('bW').value,hol=$('bHol').checked,ex=$('bEx').checked
     const tot=Math.round((+$('bH').value||0)*60);if(tot>0&&days.length){let left=tot;days.forEach((k,i)=>{const n=i==days.length-1?left:Math.round(tot/days.length);left-=n;const s=+new Date(k+'T08:00');out.push({s,e:s+n*M,p:0,h:1})})}}
   return show(out)}
 function show(out){const m=out.reduce((a,x)=>a+(x.e-x.s)/M-x.p,0);$('bPrev').textContent=fmtT('prev',{n:out.length,h:fh(m)});$('bSave').disabled=!out.length;return out}
-$('bulkB').onclick=()=>{if(needW())return;bVals={};opts($('bW'),S.workers);opts($('bO'),S.objects,t('noObject'));if(F.w)$('bW').value=F.w;$('bO').value=S.obj||'';
+$('bulkB').onclick=()=>{if(needW())return;bVals={};opts($('bW'),S.workers);if(F.w)$('bW').value=F.w;
   const [y,mo]=F.m.split('-').map(Number);$('bF').value=ymd(new Date(y,mo-1,1));$('bT').value=ymd(new Date(Math.min(new Date(y,mo,0),new Date())));$('bM').value=F.m;bRender();$('bdlg').showModal()};
 document.querySelector('#bdlg .seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bMode=b.dataset.m;bRender()}});
 $('bWd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;bWd=bWd.includes(d)?bWd.filter(x=>x!=d):[...bWd,d];bRender()});
 $('bfrm').addEventListener('input',bPlan);$('bfrm').addEventListener('change',bPlan);
 $('bCancel').onclick=()=>$('bdlg').close();
-$('bfrm').addEventListener('submit',e=>{e.preventDefault();const out=bPlan();if(!out.length)return;const id=uid(),w=$('bW').value,o=$('bO').value;
-  const commit=()=>{out.forEach(x=>S.entries.push({id:uid(),w,o,s:x.s,e:x.e,p:x.p,n:'',b:id,...(x.h?{h:1}:{})}));S.lastBatch=id;save();$('bdlg').close();
+$('bfrm').addEventListener('submit',e=>{e.preventDefault();const out=bPlan();if(!out.length)return;const id=uid(),w=$('bW').value;
+  const commit=()=>{out.forEach(x=>S.entries.push({id:uid(),w,s:x.s,e:x.e,p:x.p,n:'',b:id,...(x.h?{h:1}:{})}));S.lastBatch=id;save();$('bdlg').close();
     F.m=ym(new Date(out[0].s));F.w=w;renderAll();toast(fmtT('created',{n:out.length}))};
   if(out.some(x=>dayEntries(w,ymd(new Date(x.s))).length))ask(t('dupBatch'),commit);else commit()});
 $('undoB').onclick=()=>ask(t('undoB')+'?',()=>{S.entries=S.entries.filter(x=>x.b!=S.lastBatch);delete S.lastBatch;save();renderAll();toast(t('undone'))});
@@ -998,7 +991,6 @@ function renderQuick(){$('quick').hidden=!S.workers.length;$('qEmpty').hidden=!!
   $('qDc').innerHTML=[['qToday',0],['qY',1],['qY2',2]].map(([k,n])=>`<button type="button" data-d="${dAgo(n)}" class="${Q.d==dAgo(n)?'on':''}">${t(k)}</button>`).join('');
   $('qD').value=Q.d;$('qD').max=ymd(new Date());
   $('qU').textContent=t('h');if($('qH').value!==Q.h)$('qH').value=Q.h;
-  opts($('qO'),S.objects,t('noObject'));$('qO').value=S.obj||'';
   qUpd()}
 function qUpd(){const hr=pH(Q.h),dt=Q.d?new Date(Q.d+'T12:00'):null,fut=Q.d>ymd(new Date());
   const had=S.entries.filter(x=>x.w==Q.w&&ymd(new Date(x.s))==Q.d).reduce((a,x)=>a+net(x),0);
@@ -1011,7 +1003,7 @@ $('qD').addEventListener('change',e=>{Q.d=e.target.value;renderQuick()});
 $('qH').addEventListener('input',e=>{Q.h=e.target.value.replace(/[^0-9,.:]/g,'');if(Q.h!==e.target.value)e.target.value=Q.h;qUpd()});
 $('qH').addEventListener('keydown',e=>{if(e.key=='Enter')$('qSave').click()});
 $('qSave').onclick=()=>{const hr=pH(Q.h);if(!(hr>0&&hr<=24)||!Q.d||Q.d>ymd(new Date()))return;
-  const s=+new Date(Q.d+'T08:00'),x={id:uid(),w:Q.w,o:$('qO').value,s,e:s+Math.round(hr*60)*M,p:0,h:1,n:''};reviewDay(dayEntries(x.w,Q.d),()=>{S.entries.push(x);save();
+  const s=+new Date(Q.d+'T08:00'),x={id:uid(),w:Q.w,s,e:s+Math.round(hr*60)*M,p:0,h:1,n:''};reviewDay(dayEntries(x.w,Q.d),()=>{S.entries.push(x);save();
   F.m=Q.d.slice(0,7);const ws=warns(x);Q.h='';$('qH').value='';renderAll();toast(ws.length?ws[0]:t('saved')+' '+hhmm(net(x))+' '+t('h')+' · '+new Date(Q.d+'T12:00').toLocaleDateString(loc(),{day:'2-digit',month:'2-digit'}))})};
 /* Monatsauswahl */
 let mY=0;
@@ -1027,7 +1019,7 @@ $('mGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 const P={w:'',m:'',v:{}};
 const pKey=()=>P.w;
 function pOpen(){if(needW())return;P.w=F.w&&wk(F.w)?F.w:S.workers[0].id;const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);P.m=F.m<ym(new Date())?F.m:ym(d);P.v={};
-  $('pH').value=P.hv||'8';$('pT').value='';$('pdlg').querySelector('details').open=false;opts($('pO'),S.objects,t('noObject'));$('pO').value=S.obj||'';pRender();$('pdlg').showModal();$('pdlg').querySelector('.pb').scrollTop=0}
+  $('pH').value=P.hv||'8';$('pT').value='';$('pdlg').querySelector('details').open=false;pRender();$('pdlg').showModal();$('pdlg').querySelector('.pb').scrollTop=0}
 function pRender(){const one=S.workers.length<2;$('pWs').hidden=one;['pN2','pN3','pN4'].forEach((id,i)=>$(id).textContent=one?i+1:i+2);
   $('pW').innerHTML=S.workers.map(w=>`<button type="button" data-w="${esc(w.id)}" class="${P.w==w.id?'on':''}">${esc(w.name)}</button>`).join('');
   const [y,mo]=P.m.split('-').map(Number);{const s=new Date(y,mo-1,1).toLocaleDateString(loc(),{month:'long',year:'numeric'});$('pMl').textContent=s[0].toUpperCase()+s.slice(1)}
@@ -1056,8 +1048,8 @@ $('pClr').onclick=()=>{Object.keys(P.v).forEach(k=>{if(k.startsWith(P.w+'|'+P.m)
 $('pDist').onclick=()=>{const tot=Math.round(pH($('pT').value)*60);const bs=[...$('pCal').querySelectorAll('button[data-k]:not([disabled]):not(.we)')];if(!(tot>0)||!bs.length)return;
   Object.keys(P.v).forEach(k=>{if(k.startsWith(P.w+'|'+P.m))delete P.v[k]});let left=tot;bs.forEach((b,i)=>{const n=i==bs.length-1?left:Math.round(tot/bs.length);left-=n;P.v[P.w+'|'+b.dataset.k]=String(n/60)});pRender()};
 $('pX').onclick=()=>$('pdlg').close();
-$('pfrm').addEventListener('submit',e=>{e.preventDefault();const ks=Object.keys(P.v).filter(k=>{const [w,d]=k.split('|');return wk(w)&&!dayEntries(w,d).length&&pH(P.v[k])>0});if(!ks.length)return;const id=uid(),o=$('pO').value;let tot=0,last='';
-  ks.forEach(k=>{const [w,d]=k.split('|'),n=Math.round(pH(P.v[k])*60),s=+new Date(d+'T08:00');tot+=n;last=d>last?d:last;S.entries.push({id:uid(),w,o,s,e:s+n*M,p:0,h:1,n:'',b:id})});
+$('pfrm').addEventListener('submit',e=>{e.preventDefault();const ks=Object.keys(P.v).filter(k=>{const [w,d]=k.split('|');return wk(w)&&!dayEntries(w,d).length&&pH(P.v[k])>0});if(!ks.length)return;const id=uid();let tot=0,last='';
+  ks.forEach(k=>{const [w,d]=k.split('|'),n=Math.round(pH(P.v[k])*60),s=+new Date(d+'T08:00');tot+=n;last=d>last?d:last;S.entries.push({id:uid(),w,s,e:s+n*M,p:0,h:1,n:'',b:id})});
   S.lastBatch=id;save();$('pdlg').close();F.m=last.slice(0,7);F.w=ks[0].split('|')[0];renderAll();toast(fmtT('pSaved',{n:ks.length,h:fh(tot)}))});
 $('bulkB').onclick=pOpen;
 /* Navigation */
