@@ -74,6 +74,14 @@ main{padding-top:18px}
 </style>
 <main class="wrap">
 
+<style>
+.duration-input{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;min-width:0;align-items:stretch}
+.duration-unit{position:relative;min-width:0}
+.duration-unit input{padding-inline:33px}
+.duration-input .duration-colon,#qHrs .duration-colon{padding:0;min-width:44px;min-height:44px;font-size:26px;line-height:1;font-weight:800;border-color:var(--line);background:var(--sea);color:var(--ink);touch-action:manipulation}
+.duration-input .duration-colon:active,#qHrs .duration-colon:active{background:var(--ink);color:var(--bg)}
+@media(max-width:370px){.pst{grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}}
+</style>
 <section class="view on" id="v-today">
 <div class="bar">
 <button class="g" id="addMan" data-t="addManual"></button>
@@ -125,7 +133,7 @@ html{scroll-padding-top:96px}
 <h2 data-t="qTitle"></h2>
 <div class="lbl" id="qWl" data-t="worker"></div><div class="chips" id="qW"></div>
 <div class="lbl" data-t="qWhen"></div><div class="chips" id="qDc"></div><input type="date" id="qD" aria-label="Datum">
-<div class="lbl" data-t="qHow"></div><div id="qHrs"><input id="qH" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Stunden"><span id="qU"></span></div><p class="sub" id="qEx" data-t="qEx"></p>
+<div class="lbl" data-t="qHow"></div><div id="qHrs"><div class="duration-input"><div class="duration-unit"><input id="qH" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Stunden"><span id="qU"></span></div><button type="button" class="duration-colon" data-colon-for="qH" aria-label="Вставить двоеточие">:</button></div></div><p class="sub" id="qEx" data-t="qEx"></p>
 <p id="qInfo"></p>
 <p class="sub" data-t="hoursOnlyNote"></p><button class="p" id="qSave"></button>
 </div>
@@ -260,7 +268,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <div class="f1"><label for="fW" data-t="worker"></label><select id="fW"></select></div>
 <div class="f1"><label for="fD" data-t="date"></label><input type="date" id="fD" required></div>
 <div class="seg" id="fSeg"><button type="button" data-e="h" data-t="modeH"></button><button type="button" data-e="t" data-t="modeT"></button></div>
-<div id="fHrs" class="f1"><label for="fH" data-t="hoursN"></label><input id="fH" inputmode="decimal" placeholder="8" autocomplete="off" style="font-size:24px;font-weight:800;min-height:56px"></div>
+<div id="fHrs" class="f1"><label for="fH" data-t="hoursN"></label><div class="duration-input"><input id="fH" inputmode="decimal" placeholder="8" autocomplete="off" style="font-size:24px;font-weight:800;min-height:56px"><button type="button" class="duration-colon" data-colon-for="fH" aria-label="Вставить двоеточие">:</button></div></div>
 <p class="sub" id="fHoursNote" data-t="hoursOnlyNote"></p><div id="fTim"><div class="f2"><div><label for="fS" data-t="from"></label><input type="time" id="fS"></div><div><label for="fE" data-t="to"></label><input type="time" id="fE"></div></div>
 <div class="f1"><label for="fP" data-t="breakMin"></label><input type="number" id="fP" min="0" step="1" inputmode="numeric"></div></div>
 <div class="f1"><label for="fN" data-t="note"></label><input id="fN"></div>
@@ -356,12 +364,12 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <div class="ps" id="pWs"><div class="st"><i>1</i><span data-t="pS1"></span></div><div class="chips" id="pW"></div></div>
 <div class="ps"><div class="st"><i id="pN2">2</i><span data-t="pS2"></span></div><div class="pmon"><button type="button" class="g" id="pPrev" aria-label="‹">‹</button><b id="pMl"></b><button type="button" class="g" id="pNext" aria-label="›">›</button></div></div>
 <div class="ps"><div class="st"><i id="pN3">3</i><span data-t="pS3"></span></div>
-<div class="pst"><button type="button" class="g" id="pMinus" aria-label="−">−</button><input id="pH" inputmode="decimal" autocomplete="off" aria-label="Stunden"><button type="button" class="g" id="pPlus" aria-label="+">+</button></div></div>
+<div class="pst"><button type="button" class="g" id="pMinus" aria-label="−">−</button><div class="duration-input"><input id="pH" inputmode="decimal" autocomplete="off" aria-label="Stunden"><button type="button" class="duration-colon" data-colon-for="pH" aria-label="Вставить двоеточие">:</button></div><button type="button" class="g" id="pPlus" aria-label="+">+</button></div></div>
 <div class="ps"><div class="st"><i id="pN4">4</i><span data-t="pS4"></span></div>
 <div class="cal" id="pCal"></div>
 <div class="pleg"><span data-t="pLegSel"></span><span class="l2" data-t="pLegHas"></span></div>
 <div class="pq"><button type="button" class="g" id="pAll" data-t="pAll"></button><button type="button" class="g" id="pClr" data-t="pClr"></button></div></div>
-<details><summary data-t="pTotQ"></summary><p class="sub" data-t="pTotHint"></p><div class="ptot"><input id="pT" inputmode="decimal" autocomplete="off" placeholder="160"><button type="button" class="g" id="pDist" data-t="pDist"></button></div></details>
+<details><summary data-t="pTotQ"></summary><p class="sub" data-t="pTotHint"></p><div class="ptot"><div class="duration-input"><input id="pT" inputmode="decimal" autocomplete="off" placeholder="160"><button type="button" class="duration-colon" data-colon-for="pT" aria-label="Вставить двоеточие">:</button></div><button type="button" class="g" id="pDist" data-t="pDist"></button></div></details>
 </div>
 <div class="pf"><div class="sum"><span data-t="pSumL"></span><b id="pSum"></b></div><button class="p" id="pSave" data-t="save"></button></div>
 </form></dialog>
@@ -671,9 +679,32 @@ function warns(x){const r=[],n=net(x),p=(x.p||0);const d=new Date(x.s);
   if(prev&&(x.s-prev.e)<11*36e5)r.push(t('wRest'));
   const w=wk(x.w);if(w&&+w.rate>0&&+w.rate<minWage(d))r.push(t('wMin')+' ('+eur(minWage(d))+')');
   return r}
+const colonLabel={de:'Doppelpunkt einfügen',ru:'Вставить двоеточие',uk:'Вставити двокрапку',en:'Insert colon'};
+// Buttons supply the separator that mobile numeric keyboards do not expose.
+function focusedColon(button){
+  const field=$(button.dataset.colonFor);
+  return field&&document.activeElement===field;
+}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-colon-for]');if(b&&focusedColon(b))e.preventDefault()});
+document.addEventListener('mousedown',e=>{const b=e.target.closest('[data-colon-for]');if(b&&focusedColon(b))e.preventDefault()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-colon-for]');if(!b)return;
+  const field=$(b.dataset.colonFor);if(!field||field.disabled||field.readOnly)return;
+  const value=field.value,start=field.selectionStart??value.length,end=field.selectionEnd??start;
+  field.focus({preventScroll:true});
+  if(!value){field.value='0:';field.setSelectionRange(2,2)}
+  else{
+    const existing=value.indexOf(':');
+    if(existing>=0&&(existing<start||existing>=end)){field.setSelectionRange(existing+1,existing+1);return}
+    if(/[.,]/.test(value)&&start===end){field.setRangeText(':',value.search(/[.,]/),value.search(/[.,]/)+1,'end')}
+    else{field.setRangeText(':',start,end,'end')}
+  }
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+});
 /* UI Text */
 function applyLang(){document.documentElement.lang=S.lang;$('lang').value=S.lang;
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-colon-for]').forEach(b=>b.setAttribute('aria-label',colonLabel[S.lang]||colonLabel.en));
   $('sampleHint').style.display=S.entries.some(e=>e.x)||S.workers.some(w=>w.x)?'':'none';
   $('guideIcon').setAttribute('aria-label',t('guideButton'));$('guideIcon').title=t('guideButton');
   $('lang').setAttribute('aria-label',t('welcomeLang'));renderAll();tick()}
